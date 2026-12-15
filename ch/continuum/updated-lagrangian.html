@@ -79,15 +79,6 @@ const thebe_selector_output = ".output, .cell_output"
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1Z86N0G4V"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-Z1Z86N0G4V');
-</script>
-
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
@@ -466,9 +457,10 @@ document.write(`
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configurations">2.7.1. Configurations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updated-configurations">2.7.2. Updated configurations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformed-configuration-as-the-new-reference-configuration">2.7.2. Deformed configuration as the new reference configuration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation-of-the-problem">2.7.3. Weak formulation of the problem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">2.7.4. Finite element method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-equations-in-reference-space">2.7.5. Balance equations in reference space</a></li>
 </ul>
             </nav>
         </div>
@@ -512,8 +504,8 @@ todos<div class="sd-summary-down docutils">
 \end{aligned}\end{split}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\tilde{\mathbf{\Sigma}}_R\)</span> is <span class="math notranslate nohighlight">\(\tilde{\mathbf{\Sigma}}\)</span> when <span class="math notranslate nohighlight">\(\tilde{\mathbf{E}} \equiv \mathbf{0}\)</span> (i.e. when <span class="math notranslate nohighlight">\(\tilde{\mathbf{s}} = \mathbf{0}\)</span>), not when <span class="math notranslate nohighlight">\(\Delta \mathbf{s} \equiv \mathbf{0}\)</span>.</p>
 </div>
-<div class="section" id="updated-configurations">
-<h2><span class="section-number">2.7.2. </span>Updated configurations<a class="headerlink" href="#updated-configurations" title="Permalink to this heading">#</a></h2>
+<div class="section" id="deformed-configuration-as-the-new-reference-configuration">
+<h2><span class="section-number">2.7.2. </span>Deformed configuration as the new reference configuration<a class="headerlink" href="#deformed-configuration-as-the-new-reference-configuration" title="Permalink to this heading">#</a></h2>
 <p>Redefine the geometry in strained configuration: new <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> equal to old <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> plus <span class="math notranslate nohighlight">\(\mathbf{s}_1\)</span>, <span class="math notranslate nohighlight">\(\mathbf{X} + \mathbf{s}_1 \to \mathbf{X}\)</span>. Updated geometric entities <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(V\)</span>, and reference density field <span class="math notranslate nohighlight">\(\rho_0 \to \rho_1 = \rho_0 J_{0\to1}\)</span> are computed accordingly. Putting <span class="math notranslate nohighlight">\(\mathbf{s}_1 = \mathbf{0}\)</span>, <span class="math notranslate nohighlight">\(\operatorname{Grad}(\mathbf{s}_1) = \mathbf{0}\)</span>. With this change of reference configuration (and variables)</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
@@ -619,6 +611,61 @@ $$\begin{aligned}
 <li><p>load vectors</p></li>
 </ul>
 </div>
+<div class="section" id="balance-equations-in-reference-space">
+<h2><span class="section-number">2.7.5. </span>Balance equations in reference space<a class="headerlink" href="#balance-equations-in-reference-space" title="Permalink to this heading">#</a></h2>
+<p>A material point of the continuum, labeled with the coordinates <span class="math notranslate nohighlight">\(\mathbf{r}_0\)</span> describing the system in its reference configuration (or in reference space? What’s the better way to call it?) is in <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_0,t)\)</span> in the physical space. The density of the continuum in <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> at time <span class="math notranslate nohighlight">\(t\)</span> is <span class="math notranslate nohighlight">\(\rho(\mathbf{r},t)\)</span>. Introducing the relation <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_0,t)\)</span> into the mathematical relation representing density as a function of position in physical space, gives the relation representing density as a function of the reference configuration, <span class="math notranslate nohighlight">\(\rho(\mathbf{r}(\mathbf{r}_0,t),t)\)</span>. Let <span class="math notranslate nohighlight">\(J(\mathbf{r}_0,t) := \left| \nabla_0 \mathbf{r}(\mathbf{r}_0,t) \right|\)</span> the Jacobian of the transformation. Mass and momentum equation in physical space</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+ D_t \rho &amp; = - \rho \nabla \cdot \mathbf{v} \\
+ \rho D_t \mathbf{v} &amp; = \rho \mathbf{g} + \nabla \cdot \boldsymbol\sigma \\
+\end{aligned}\end{split}\]</div>
+<p>can be transformed in balance equations w.r.t. coordinates in the reference space, using <span class="math notranslate nohighlight">\(D_t J = \frac{1}{J} \nabla \cdot \mathbf{v}\)</span>, and <span class="math notranslate nohighlight">\(\rho^0(\mathbf{r}_0) = \rho(\mathbf{r}(\mathbf{r}_0, t), t) J(\mathbf{r}_0, t)\)</span> after multiplying by <span class="math notranslate nohighlight">\(J\)</span> the momentum equation,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+ D_t \left( \rho \, J \right) &amp; = 0 \\
+ \rho^0 D_t \mathbf{v} &amp; = \rho^0 \mathbf{g} + \nabla_0 \cdot \boldsymbol\Sigma_n
+\end{aligned}\end{split}\]</div>
+<p><strong>Stress measurements.</strong> Cauchy stress tensor <span class="math notranslate nohighlight">\(\boldsymbol\sigma(\mathbf{r},t)\)</span> in physical space. In reference space:</p>
+<ul class="simple">
+<li><p>normal stress tensor, <span class="math notranslate nohighlight">\(\boldsymbol\Sigma_n = J \mathbf{F}^{-T} \cdot \boldsymbol\sigma\)</span>, with <span class="math notranslate nohighlight">\(\left\{ \mathbf{F} \right\}_{ij} = \left\{ \nabla_0 \mathbf{r} \right\}_{ij} = \partial^0_j r_j\)</span> the gradient of the transformation of the configuration from the reference to the physical space</p></li>
+<li><p>Second Piola-Kirchhoff tensor, <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = \boldsymbol\Sigma_n \cdot \mathbf{F}^{-1}\)</span>, and the inverse relation reads <span class="math notranslate nohighlight">\(\boldsymbol\Sigma_n = \boldsymbol\Sigma \cdot \mathbf{F}\)</span>. Thus the relation between PK-2 and Cauchy stress tensor reads <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = J \mathbf{F}^{-T} \cdot \boldsymbol\sigma \cdot \mathbf{F}^{-1}\)</span>, or <span class="math notranslate nohighlight">\(\boldsymbol\sigma = \tfrac{1}{J} \mathbf{F}^T \cdot \boldsymbol\Sigma \cdot \mathbf{F}\)</span></p></li>
+</ul>
+<p>The components of the inverse gradient are <span class="math notranslate nohighlight">\(\left\{ \mathbf{F}^{-1} \right\}_{ij} = \partial_i r^0_j\)</span> (since <span class="math notranslate nohighlight">\(\left\{ \mathbf{F}^{-1} \right\}_{ij} \left\{ \mathbf{F} \right\}_{jk} = \partial_i r^0_j \partial^0_j r_k = \delta_{ik}\)</span>).</p>
+<p><strong>Variational principles, FEM, and energy conjugation.</strong> Weak formulation of the momentum equation in the reference space reads</p>
+<div class="math notranslate nohighlight">
+\[\text{Find $\mathbf{s}$ s.t. } \quad 0 = \int_{\mathbf{r}_0 \in V_0} \mathbf{w} \cdot \left\{ - \rho^0 D_{tt} \mathbf{s} + \rho^0 \mathbf{g} + \nabla_0 \cdot \boldsymbol\Sigma_n \right\} \quad , \quad \text{$\forall \mathbf{w}$} \ .\]</div>
+<p>Integration by part of the stress contribution, using Cartesian coordinates in the reference space and index notation, gives</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+  \int_{\mathbf{r}_0 \in V_0} \mathbf{w} \cdot \nabla_0 \cdot \boldsymbol\Sigma_n 
+  &amp; = \int_{\mathbf{r}_0 \in V_0} w_i \partial^0_j \Sigma^n_{ji} = \\
+  &amp; = \oint_{\mathbf{r}_0 \in \partial S_0} n^0_j \Sigma^n_{ji} w_i - \int_{\mathbf{r}_0 \in V_0} \partial^0_j w_i \Sigma^n_{ji} = \\
+  &amp; = \oint_{\mathbf{r}_0 \in \partial S_0} \underbrace{ \mathbf{n}^0 \cdot \boldsymbol\Sigma_n }_{\mathbf{t}_{\mathbf{n}}^0} \cdot \mathbf{w} - \int_{\mathbf{r}_0 \in V_0} \nabla_0 \mathbf{w} : \boldsymbol\Sigma_n \ .
+\end{aligned}\end{split}\]</div>
+<p>The volume contribution gives energy conjugation</p>
+<div class="math notranslate nohighlight">
+\[\nabla_0 \mathbf{w} : \boldsymbol\Sigma_n = \partial^0_j w_i \Sigma^n_{ij} = \partial^0_j w_i \Sigma_{ik} \partial_k^0 r_j = \frac{1}{2} \left( \partial^0_j w_i \partial_k^0 r_j +  \partial^0_j w_k \partial_i^0 r_j \right) \Sigma_{ik} = \frac{1}{2} \left( \nabla_0^T \mathbf{w} \cdot \nabla_0^T \mathbf{r} + \nabla_0 \mathbf{r} \cdot \nabla_0 \mathbf{w} \right) : \boldsymbol\Sigma \ ,\]</div>
+<p>having exploited the symmetry of the second Piola-Kirchhoff tensor, <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = \boldsymbol\Sigma^T\)</span>.</p>
+<p><strong>todo</strong> 1) Check indices in the tensor operations; 2) highlight analogy of the tensor <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> with Green-Lagrange strain tensor</p>
+<p><strong>Constitutive law, in reference space.</strong> <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = \mathbf{C} : \mathbf{E} - \boldsymbol\beta T\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> being the Green-Lagrange strain tensor.</p>
+<p><strong>Updated reference configuration.</strong> Let configuration “1” of the system satisfy the equations of motion. Let’s introduce a new space for this configuration and a new set of coordinates <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span>.</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+ \rho^1 \, J_{0 \to 1} &amp; = \rho^0 \\
+ \rho^0 D_t \mathbf{v} &amp; = \rho^0 \mathbf{g} + \nabla_0 \cdot \boldsymbol\Sigma_n
+\end{aligned}\end{split}\]</div>
+<p><strong>Mass equation</strong></p>
+<div class="math notranslate nohighlight">
+\[\frac{D \rho}{Dt} = - \rho \nabla \cdot \mathbf{v}\]</div>
+<div class="math notranslate nohighlight">
+\[\frac{D ( \rho J )}{D t} = 0\]</div>
+<div class="math notranslate nohighlight">
+\[\rho J_{0 \to ph} = \rho^0\]</div>
+<div class="math notranslate nohighlight">
+\[\rho_1 J_{0 \to 1} = \rho^0\]</div>
+<div class="math notranslate nohighlight">
+\[\rho = J^{-1}_{0 \to ph} J_{0 \to 1} \rho_1\]</div>
+</div>
 </div>
 
     <script type="text/x-thebe-config">
@@ -685,9 +732,10 @@ $$\begin{aligned}
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configurations">2.7.1. Configurations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updated-configurations">2.7.2. Updated configurations</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformed-configuration-as-the-new-reference-configuration">2.7.2. Deformed configuration as the new reference configuration</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation-of-the-problem">2.7.3. Weak formulation of the problem</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">2.7.4. Finite element method</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-equations-in-reference-space">2.7.5. Balance equations in reference space</a></li>
 </ul>
   </nav></div>
 
