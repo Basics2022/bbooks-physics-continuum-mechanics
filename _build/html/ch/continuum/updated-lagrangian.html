@@ -8,7 +8,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>2.7. Total vs. Updated Lagrangian Approach &#8212; continuum mechanics</title>
+    <title>2.7. Total vs. Updated Lagrangian Method &#8212; continuum mechanics</title>
   
   
   
@@ -79,6 +79,15 @@ const thebe_selector_output = ".output, .cell_output"
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   </head>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z1Z86N0G4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z1Z86N0G4V');
+</script>
+
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
@@ -179,7 +188,7 @@ const thebe_selector_output = ".output, .cell_output"
 <li class="toctree-l2"><a class="reference internal" href="balance-derived-integral.html">2.4. Integral Balance Equations of ddd physical quantities</a></li>
 <li class="toctree-l2"><a class="reference internal" href="balance-jump.html">2.5. Jump conditions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="balance-reference-integral.html">2.6. Integral Balance Equations in reference space</a></li>
-<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.7. Total vs. Updated Lagrangian Approach</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.7. Total vs. Updated Lagrangian Method</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="constitutive-equations.html">3. Equazioni di stato ed equazioni costitutive</a></li>
@@ -446,7 +455,7 @@ document.write(`
               
 
 <div id="jb-print-docs-body" class="onlyprint">
-    <h1>Total vs. Updated Lagrangian Approach</h1>
+    <h1>Total vs. Updated Lagrangian Method</h1>
     <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
@@ -456,11 +465,31 @@ document.write(`
             </div>
             <nav aria-label="Page">
                 <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configurations">2.7.1. Configurations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformed-configuration-as-the-new-reference-configuration">2.7.2. Deformed configuration as the new reference configuration</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation-of-the-problem">2.7.3. Weak formulation of the problem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">2.7.4. Finite element method</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-equations-in-reference-space">2.7.5. Balance equations in reference space</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#total-lagrangian-method">2.7.1. Total Lagrangian method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-formulation">2.7.1.1. Strong formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation">2.7.1.2. Weak formulation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updated-lagrangian-method">2.7.2. Updated Lagrangian Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-transformation">2.7.2.1. Gradient Transformation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation-of-the-internal-work-term">2.7.2.2. Transformation of the Internal Work Term</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation-of-the-problem-w-r-t-the-updated-reference-configuration">2.7.2.3. Weak formulation of the problem, w.r.t.the updated reference configuration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-configurations-starting-from-the-updated-reference-configuration-1">2.7.3. New configurations starting from the updated reference configuration (1)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-law-and-strain-expansion">2.7.3.1. Constitutive Law and Strain Expansion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perturbed-weak-form">2.7.3.2. Perturbed Weak Form</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-equation-in-updated-lagrangian-method">2.7.4. Constitutive Equation in Updated Lagrangian Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-hyperelasticity-via-strain-energy-potential">2.7.4.1. Example. Hyperelasticity via Strain Energy Potential</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-equation-for-total-lagrangian-method-using-potential">2.7.4.1.1. Constitutive equation for total Lagrangian method, using potential</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transform-to-the-updated-configuration">2.7.4.1.2. Transform to the Updated Configuration</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#invert-linearize-the-constitutive-equation">2.7.4.1.3. Invert / Linearize the Constitutive Equation</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -472,199 +501,301 @@ document.write(`
 <div id="searchbox"></div>
                 <article class="bd-article" role="main">
                   
-  <div class="tex2jax_ignore mathjax_ignore section" id="total-vs-updated-lagrangian-approach">
-<h1><span class="section-number">2.7. </span>Total vs. Updated Lagrangian Approach<a class="headerlink" href="#total-vs-updated-lagrangian-approach" title="Permalink to this heading">#</a></h1>
-<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3" open="open">
-<summary class="sd-summary-title sd-card-header">
-todos<div class="sd-summary-down docutils">
-<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5.22 8.72a.75.75 0 000 1.06l6.25 6.25a.75.75 0 001.06 0l6.25-6.25a.75.75 0 00-1.06-1.06L12 14.44 6.28 8.72a.75.75 0 00-1.06 0z"></path></svg></div>
-<div class="sd-summary-up docutils">
-<svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-up" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M18.78 15.28a.75.75 0 000-1.06l-6.25-6.25a.75.75 0 00-1.06 0l-6.25 6.25a.75.75 0 101.06 1.06L12 9.56l5.72 5.72a.75.75 0 001.06 0z"></path></svg></div>
-</summary><div class="sd-summary-content sd-card-body docutils">
+  <div class="tex2jax_ignore mathjax_ignore section" id="total-vs-updated-lagrangian-method">
+<h1><span class="section-number">2.7. </span>Total vs. Updated Lagrangian Method<a class="headerlink" href="#total-vs-updated-lagrangian-method" title="Permalink to this heading">#</a></h1>
+<p>with hyperelasticity constitutive law</p>
+<div class="section" id="total-lagrangian-method">
+<h2><span class="section-number">2.7.1. </span>Total Lagrangian method<a class="headerlink" href="#total-lagrangian-method" title="Permalink to this heading">#</a></h2>
+<div class="section" id="strong-formulation">
+<h3><span class="section-number">2.7.1.1. </span>Strong formulation<a class="headerlink" href="#strong-formulation" title="Permalink to this heading">#</a></h3>
+<p>The momentum equation and boundary conditions in the reference configuration <span class="math notranslate nohighlight">\(\Omega_0\)</span> are given by:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+\rho_0 \mathbf{a}(\mathbf{r}_0) = \rho_0 \mathbf{g}(\mathbf{r}_0, t) + \nabla_0 \cdot \boldsymbol{\Sigma}^n(\mathbf{r}_0, t) \\ \\
+\mathbf{r}(\mathbf{r}_0, t)\big|_{S_0} = \mathbf{\bar{r}}(\mathbf{r}_0, t) \\
+\hat{\mathbf{n}}_0(\mathbf{r}_0) \cdot \boldsymbol{\Sigma}^n(\mathbf{r}_0, t)\big|_{S_N} = \mathbf{t}_0(\mathbf{r}_0, t)
+\end{cases}
+\end{split}\]</div>
+<p><strong>Definitions:</strong></p>
 <ul class="simple">
-<li><p class="sd-card-text">be crystal-clear on the independent coordinates, and the domain of integration</p></li>
-<li><p class="sd-card-text">…</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{u} = \mathbf{r} - \mathbf{r}_0\)</span>: displacement with respect to the reference configuration <span class="math notranslate nohighlight">\(0\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{F} := \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0} = \frac{\partial \mathbf{u}}{\partial \mathbf{r}_0} + \mathbb{I}\)</span>: deformation gradient of the transformation <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_0, t)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(J := |\mathbf{F}| = \det(\mathbf{F})\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}^n := J \mathbf{F}^{-T} \cdot \boldsymbol{\boldsymbol{\sigma}}\)</span>: Nominal stress tensor</p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{\Sigma} := \boldsymbol{\Sigma}^n \cdot \mathbf{F}^{-1}\)</span>: Second Piola-Kirchhoff stress tensor (<span class="math notranslate nohighlight">\(\text{PK II}\)</span>).</p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{\boldsymbol{\sigma}}\)</span>: Cauchy stress tensor.</p></li>
 </ul>
-<p class="sd-card-text">Add references: PoliMi, Structural dynamics and introduction to aero-servo-elasticity (or Dynamics and Control of Flexible Aricraft, or whatever is the name of that course now. Look for Pierangelo Masarati)</p>
+<p>Using index notation,</p>
+<ul>
+<li><p>the components of the gradient of the transformation, and its inverse read</p>
+<div class="math notranslate nohighlight">
+\[\begin{aligned}
+     \left\{ \mathbf{F} \right\}_{ij} := \left\{ \nabla_0 \mathbf{r} \right\}_{ij} = \frac{\partial x_j}{\partial x_i^0} \quad , \quad
+     \left\{ \mathbf{F}^{-1} \right\}_{jk} = \frac{\partial x_k^0}{\partial x_j} \ ,
+   \end{aligned}\]</div>
+<p>s.t. <span class="math notranslate nohighlight">\(\mathbf{F} \cdot \mathbf{F}^{-1} = \left( \partial^0_i x_j \hat{\mathbf{x}}^0_i \hat{\mathbf{x}}^0_j \right) \cdot \left( \partial_k x_l^0 \hat{\mathbf{x}}^0_k \hat{\mathbf{x}}^0_l \right) = \underbrace{ \delta_{jk} \partial^0_i x_j \partial_k x_l^0 }_{ \delta_{il} } \hat{\mathbf{x}}^0_i \hat{\mathbf{x}}^0_l = \delta_{il}  \hat{\mathbf{x}}^0_i \hat{\mathbf{x}}^0_l = \mathbf{I}\)</span>.</p>
+</li>
+<li><p>the nominal stress is:</p>
+<div class="math notranslate nohighlight">
+\[
+    \Sigma^n_{ij} = J \left\{ \mathbf{F}^{-T} \right\}_{ik} \sigma_{kj} = J \frac{\partial x^0_i}{\partial x_k} \sigma_{kj} \ .
+   \]</div>
+</li>
+</ul>
 </div>
-</details><div class="section" id="configurations">
-<h2><span class="section-number">2.7.1. </span>Configurations<a class="headerlink" href="#configurations" title="Permalink to this heading">#</a></h2>
-<p>Consider a system at equilibrium in the configuration indicated with subscript “0”. Consider small (not necessarily infinitesimal) perturbations with respect to configuration “1”, indicated by “<span class="math notranslate nohighlight">\(\Delta\)</span>”. Let <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> the position vector (w.r.t. some origin) of the material points in the initial reference configuration “0”; their position is the vector sum of the initial position and the displacement <span class="math notranslate nohighlight">\(\widetilde{\mathbf{s}}\)</span></p>
+<div class="section" id="weak-formulation">
+<h3><span class="section-number">2.7.1.2. </span>Weak formulation<a class="headerlink" href="#weak-formulation" title="Permalink to this heading">#</a></h3>
+<p>Multiplying the strong form by a test function <span class="math notranslate nohighlight">\(\mathbf{w}(\mathbf{r}_0)\)</span> and integrating over <span class="math notranslate nohighlight">\(\Omega_0\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned}
-\tilde{\mathbf{s}} &amp;= \mathbf{s}_1 + \Delta\mathbf{s} &amp;&amp; \text{(displacement)}\\
-\tilde{T} &amp;= T_1 + \Delta T &amp;&amp; \text{(temperature)} \\
-\tilde{\mathbf{x}} &amp; = \mathbf{X} + \tilde{\mathbf{s}} = \mathbf{X} + \mathbf{s}_1 + \Delta \mathbf{s} &amp;&amp; \text{(position)} \\
-\tilde{\mathbf{F}} &amp; = \mathbf{I} + \operatorname{Grad}(\tilde{\mathbf{s}}) = \mathbf{I} + \operatorname{Grad}(\mathbf{s}_1) + \operatorname{Grad}(\Delta \mathbf{s}) &amp;&amp; \text{(gradient of the position)} \\
-\tilde{\mathbf{E}} &amp;= \frac{1}{2}\left(\operatorname{Grad}(\tilde{\mathbf{s}})^T + \operatorname{Grad}(\tilde{\mathbf{s}}) + \operatorname{Grad}(\tilde{\mathbf{s}})^T \operatorname{Grad}(\tilde{\mathbf{s}})\right) &amp;&amp; \text{(G-L strain)} \\
-&amp;= \frac{1}{2}\left(\operatorname{Grad}(\mathbf{s}_1)^T + \operatorname{Grad}(\mathbf{s}_1) + \operatorname{Grad}(\mathbf{s}_1)^T \operatorname{Grad}(\mathbf{s}_1)\right) \\
-&amp;\quad + \frac{1}{2}\left((\mathbf{I} + \operatorname{Grad}(\mathbf{s}_1)^T)\operatorname{Grad}(\Delta \mathbf{s}) + \operatorname{Grad}(\Delta \mathbf{s})^T(\mathbf{I} + \operatorname{Grad}(\mathbf{s}_1))\right) \\
-&amp;\quad + \frac{1}{2}\operatorname{Grad}(\Delta \mathbf{s})^T \operatorname{Grad}(\Delta \mathbf{s}) \\
-\tilde{\mathbf{\Sigma}} &amp; = \tilde{\mathbf{\Sigma}}_R + \mathbb{C} : \tilde{\mathbf{E}} - \boldsymbol{\beta}\tilde{T} &amp;&amp; \text{(PK-2 stress)}
-\end{aligned}\end{split}\]</div>
-<p>where <span class="math notranslate nohighlight">\(\tilde{\mathbf{\Sigma}}_R\)</span> is <span class="math notranslate nohighlight">\(\tilde{\mathbf{\Sigma}}\)</span> when <span class="math notranslate nohighlight">\(\tilde{\mathbf{E}} \equiv \mathbf{0}\)</span> (i.e. when <span class="math notranslate nohighlight">\(\tilde{\mathbf{s}} = \mathbf{0}\)</span>), not when <span class="math notranslate nohighlight">\(\Delta \mathbf{s} \equiv \mathbf{0}\)</span>.</p>
+\[
+0 = \int_{\mathbf{r}_0 \in \Omega_0} \mathbf{w} \cdot \left\{ -\rho_0 D_{tt} \mathbf{r} + \rho_0 \mathbf{g} + \nabla_0 \cdot \boldsymbol{\Sigma}^n \right\} dV_0
+\]</div>
+<p>Integrating the divergence term by parts:</p>
+<div class="math notranslate nohighlight">
+\[
+0 = -\int_{\mathbf{r}_0 \in \Omega_0} \mathbf{w} \cdot \rho_0 D_{tt} \mathbf{r} \, dV_0 + \int_{\mathbf{r}_0 \in \Omega_0} \mathbf{w} \cdot \rho_0 \mathbf{g} \, dV_0 + \oint_{\mathbf{r}_0 \in \partial \Omega_0} \hat{\mathbf{n}}_0 \cdot \boldsymbol{\Sigma}^n \cdot \mathbf{w} \, dS_0 - \int_{\mathbf{r}_0 \in \Omega_0} \nabla_0 \mathbf{w} : \boldsymbol{\Sigma}^n \, dV_0
+\]</div>
+<p>or rearranging terms,</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{\mathbf{r}_0 \in \Omega_0} \mathbf{w} \cdot \rho_0 D_{tt} \mathbf{r} \, dV_0 + \int_{\mathbf{r}_0 \in \Omega_0} \nabla_0 \mathbf{w} : \boldsymbol{\Sigma}^n \, dV_0 = \int_{\mathbf{r}_0 \in \Omega_0} \mathbf{w} \cdot \rho_0 \mathbf{g} \, dV_0 + \oint_{\mathbf{r}_0 \in \partial \Omega_0} \hat{\mathbf{n}}_0 \cdot \boldsymbol{\Sigma}^n \cdot \mathbf{w} \, dS_0 \quad \forall \mathbf{w} \ ,
+\]</div>
 </div>
-<div class="section" id="deformed-configuration-as-the-new-reference-configuration">
-<h2><span class="section-number">2.7.2. </span>Deformed configuration as the new reference configuration<a class="headerlink" href="#deformed-configuration-as-the-new-reference-configuration" title="Permalink to this heading">#</a></h2>
-<p>Redefine the geometry in strained configuration: new <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> equal to old <span class="math notranslate nohighlight">\(\mathbf{X}\)</span> plus <span class="math notranslate nohighlight">\(\mathbf{s}_1\)</span>, <span class="math notranslate nohighlight">\(\mathbf{X} + \mathbf{s}_1 \to \mathbf{X}\)</span>. Updated geometric entities <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(V\)</span>, and reference density field <span class="math notranslate nohighlight">\(\rho_0 \to \rho_1 = \rho_0 J_{0\to1}\)</span> are computed accordingly. Putting <span class="math notranslate nohighlight">\(\mathbf{s}_1 = \mathbf{0}\)</span>, <span class="math notranslate nohighlight">\(\operatorname{Grad}(\mathbf{s}_1) = \mathbf{0}\)</span>. With this change of reference configuration (and variables)</p>
+</div>
+<div class="section" id="updated-lagrangian-method">
+<h2><span class="section-number">2.7.2. </span>Updated Lagrangian Method<a class="headerlink" href="#updated-lagrangian-method" title="Permalink to this heading">#</a></h2>
+<p>Consider an intermediate (updated) configuration <span class="math notranslate nohighlight">\(\Omega_1\)</span> with coordinates <span class="math notranslate nohighlight">\(\mathbf{r}_1(\mathbf{r}_0, t)\)</span>, deformation gradient <span class="math notranslate nohighlight">\(\mathbf{F}_1\)</span>, and Jacobian <span class="math notranslate nohighlight">\(J_1\)</span> for <span class="math notranslate nohighlight">\(\mathbf{r}_1 \in \Omega_1\)</span>:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\rho_1 = J_1^{-1} \rho_0 \implies \rho_1 dV_1 = \rho_0 dV_0\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(dV_1 = J_1 dV_0\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(\boldsymbol{\boldsymbol{\Sigma}}_1 = \frac{1}{J_1} \mathbf{F}_1^T \cdot \boldsymbol{\Sigma}_1 \cdot \mathbf{F}_1\)</span></p></li>
+</ul>
+<p>Define the nabla operator with respect to the new reference domain <span class="math notranslate nohighlight">\(\Omega_1\)</span>, and the new coordinates <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span></p>
+<div class="math notranslate nohighlight">
+\[
+\tilde{\nabla}_1 := \frac{\partial}{\partial \mathbf{r}_1}
+\]</div>
+<div class="section" id="gradient-transformation">
+<h3><span class="section-number">2.7.2.1. </span>Gradient Transformation<a class="headerlink" href="#gradient-transformation" title="Permalink to this heading">#</a></h3>
+<p>Using the chain rule for the deformation gradient <span class="math notranslate nohighlight">\(\mathbf{F}(\mathbf{r}_0, t)\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\{\mathbf{F}\}_{ij} = \frac{\partial x_j}{\partial x_i^0} = \frac{\partial x_j}{\partial x_k^1} \frac{\partial x_k^1}{\partial x_i^0} =  \{\mathbf{F}_1\}_{ik} \{\tilde{\mathbf{F}}\}_{kj} =  \mathbf{F}_1 \cdot \tilde{\mathbf{F}} \ ,
+\]</div>
+<p>The Jacobian satisfies:</p>
+<div class="math notranslate nohighlight">
+\[
+\det(\mathbf{F}) \implies J = J_1 \tilde{J}
+\]</div>
+<p>For the test function gradient:</p>
+<div class="math notranslate nohighlight">
+\[
+\left\{ \nabla_0 \mathbf{w} \right\}_{ij} = \frac{\partial w_j}{\partial x_i^0} = \frac{\partial x_k^1}{\partial x_i^0} \frac{\partial w_j}{\partial x_k^1} = \mathbf{F}_{ik}^{(1)} \{\nabla_1 \mathbf{w}\}_{kj} =
+\]</div>
+</div>
+<div class="section" id="transformation-of-the-internal-work-term">
+<h3><span class="section-number">2.7.2.2. </span>Transformation of the Internal Work Term<a class="headerlink" href="#transformation-of-the-internal-work-term" title="Permalink to this heading">#</a></h3>
+<p>Transforming <span class="math notranslate nohighlight">\(\int \nabla_0 \mathbf{w} : \boldsymbol{\Sigma}^n \, dV_0\)</span> using <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}^n = J \mathbf{F}^{-T} \cdot \boldsymbol{\boldsymbol{\sigma}}\)</span>, using <span class="math notranslate nohighlight">\(\mathbf{F}^{-T} = \widetilde{\mathbf{F}}^{-T} \cdot \mathbf{F}_1^{-T}\)</span></p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial w_k}{\partial x_i^0} \boldsymbol{\Sigma}^n_{ik} dV_0 = \frac{\partial w_k}{\partial x_j^1} \frac{\partial x_j^1}{\partial x_i^0} J \{\mathbf{F}^{-T}\}_{il} \boldsymbol{\sigma}_{lk} dV_0 = \widetilde{J} \frac{\partial w_k}{\partial x_j^1} \underbrace{ \frac{\partial x_j^1}{\partial x_i^0} \frac{\partial x_i^0}{\partial x_l} }_{ = \frac{\partial x^1_j}{\partial x_l} = \left\{ \widetilde{\mathbf{F}}^{-T} \right\}_{jl} } \boldsymbol{\sigma}_{lk} dV_1
+\]</div>
+<p>since <span class="math notranslate nohighlight">\(J dV_0 = J_1 \tilde{J} (J_1^{-1} dV_1) = \tilde{J} dV_1\)</span>. Thus, defining the updated nominal stress, <span class="math notranslate nohighlight">\(\widetilde{\boldsymbol\Sigma} = \widetilde{J} \widetilde{\mathbf{F}}^{-T} \cdot \boldsymbol\sigma\)</span>, the internal stress contribution to the weak formulation of the problem becomes</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{\mathbf{r}_0 \in \Omega_0} \nabla_0 \mathbf{w} : \boldsymbol{\Sigma}^n \, dV_0 = \int_{\mathbf{r}_1 \in \Omega_1} \frac{\partial w_k}{\partial x_j^1} \tilde{J} \frac{\partial x_j^1}{\partial x_l} \boldsymbol{\Sigma}_{lk} dV_1 = \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \widetilde{\boldsymbol{\Sigma}}^n \, dV_1 \ .
+\]</div>
+</div>
+<div class="section" id="weak-formulation-of-the-problem-w-r-t-the-updated-reference-configuration">
+<h3><span class="section-number">2.7.2.3. </span>Weak formulation of the problem, w.r.t.the updated reference configuration<a class="headerlink" href="#weak-formulation-of-the-problem-w-r-t-the-updated-reference-configuration" title="Permalink to this heading">#</a></h3>
+<p>Thus, the weak form of the momentum equation becomes:</p>
+<div class="math notranslate nohighlight">
+\[
+\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \mathbf{r} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}^n \, dV_1 = \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \mathbf{g} \, dV_1 + \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \mathbf{t}_1 \, dS_1
+\]</div>
+</div>
+</div>
+<div class="section" id="new-configurations-starting-from-the-updated-reference-configuration-1">
+<h2><span class="section-number">2.7.3. </span>New configurations starting from the updated reference configuration (1)<a class="headerlink" href="#new-configurations-starting-from-the-updated-reference-configuration-1" title="Permalink to this heading">#</a></h2>
+<p>Let the current position be perturbed around the reference state <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{r} = \mathbf{r}_1 + \delta \mathbf{r}(\mathbf{r}_1, t) \implies \tilde{\mathbf{F}} = \nabla_1 \mathbf{r} = \mathbb{I} + \nabla_1 \delta \mathbf{r}
+\]</div>
+<p>With <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}}^n = \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}}\)</span> and <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}} := \tilde{\boldsymbol{\Sigma}}^n \cdot \tilde{\mathbf{F}}^{-1}\)</span> (where <span class="math notranslate nohighlight">\(\boldsymbol{\boldsymbol{\Sigma}} = \frac{1}{\tilde{J}} \tilde{\mathbf{F}}^T \cdot \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}}\)</span> is the Cauchy stress in the physical configuration <span class="math notranslate nohighlight">\(0 \to 1 \to \text{ph}\)</span>).</p>
+<p>Let the stress be decomposed into the reference stress in <span class="math notranslate nohighlight">\(\Omega_1\)</span> and a perturbation:</p>
+<div class="math notranslate nohighlight">
+\[
+\tilde{\boldsymbol{\Sigma}} = \tilde{\boldsymbol{\Sigma}}_R + \Delta \tilde{\boldsymbol{\Sigma}}
+\]</div>
+<p>where <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}}_R\)</span> is the reference stress in <span class="math notranslate nohighlight">\(\Omega_1\)</span> (i.e., <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}} = \tilde{\boldsymbol{\Sigma}}_R\)</span> for <span class="math notranslate nohighlight">\(\Delta \mathbf{r} = \mathbf{0}\)</span>, so <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}}_R = \boldsymbol{\boldsymbol{\Sigma}}_1 = \frac{1}{J_1} \mathbf{F}_1^T \cdot \boldsymbol{\Sigma}_1 \cdot \mathbf{F}_1\)</span>).</p>
+<p>Expanding the internal work integrand:</p>
+<div class="math notranslate nohighlight">
+\[
+\nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}^n = \nabla_1 \mathbf{w} : \left[ \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}} \right] = \nabla_1 \mathbf{w} : \left[ (\tilde{\boldsymbol{\Sigma}}_R + \Delta \tilde{\boldsymbol{\Sigma}}) \cdot (\mathbb{I} + \nabla_1 \Delta \mathbf{r}) \right]
+\]</div>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+= \underbrace{\nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}_R}_{\text{0th order}} + \underbrace{\nabla_1 \mathbf{w} : \Delta \tilde{\boldsymbol{\Sigma}}}_{\substack{\text{1st order} \\ \text{Elastic/dissip.}}} + \underbrace{\nabla_1 \mathbf{w} : (\tilde{\boldsymbol{\Sigma}}_R \cdot \nabla_1 \Delta \mathbf{r})}_{\substack{\text{1st order} \\ \text{Pre-stress}}} + \underbrace{\nabla_1 \mathbf{w} : (\Delta \tilde{\boldsymbol{\Sigma}} \cdot \nabla_1 \Delta \mathbf{r})}_{\text{2nd order}}
+\end{split}\]</div>
+<p>(In index notation, the 2nd order term is <span class="math notranslate nohighlight">\(\frac{\partial w_j}{\partial x_i^1} \Delta \tilde{\boldsymbol{\Sigma}}_{ik} \frac{\partial \Delta r_k}{\partial x_k^1}\)</span>.)</p>
+<div class="section" id="constitutive-law-and-strain-expansion">
+<h3><span class="section-number">2.7.3.1. </span>Constitutive Law and Strain Expansion<a class="headerlink" href="#constitutive-law-and-strain-expansion" title="Permalink to this heading">#</a></h3>
+<p>For a linear constitutive law <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma} = \mathbb{C} : \mathbf{E} - \beta \Delta T\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\Sigma}(\mathbf{r}_0, t) = \mathbb{C} : \frac{1}{2} \left[ \left( \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0} \right)^T \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0} - \mathbb{I} \right] - \beta \Delta T
+\]</div>
+<p>Substituting <span class="math notranslate nohighlight">\(\mathbf{r} = \mathbf{r}_1 + \Delta \mathbf{r}\)</span> into the Green-Lagrange strain tensor <span class="math notranslate nohighlight">\(\mathbf{E}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
-  \mathbf{s} &amp; = \Delta \mathbf{s} &amp;&amp; \text{(displacement)} \\
-  \mathbf{T} &amp; = \dots &amp;&amp; \text{(temperature)} \\
-  \mathbf{F} &amp; = \mathbf{I} + \operatorname{Grad}(\Delta \mathbf{s}) &amp;&amp; \text{(gradient of the position)} \\
-  \mathbf{E} &amp; = \frac{1}{2}\left(\operatorname{Grad}(\Delta \mathbf{s}) + \operatorname{Grad}(\Delta \mathbf{s})^T + \operatorname{Grad}(\Delta \mathbf{s})^T \operatorname{Grad}(\Delta \mathbf{s})\right) = \mathbf{E}_1 + \mathbf{E}_2 &amp;&amp; \text{(G-L strain)} \\
-  \mathbf{\Sigma} &amp; = \mathbf{\Sigma}_R + \mathbb{C} : \mathbf{E} - \boldsymbol{\beta}\Delta T &amp;&amp; \text{(PK-2 stress)} \\
+\mathbf{E} 
+ &amp;= \frac{1}{2} \left[ \left( \frac{\partial (\mathbf{r}_1 + \Delta \mathbf{r})}{\partial \mathbf{r}_0} \right)^T \left( \frac{\partial (\mathbf{r}_1 + \Delta \mathbf{r})}{\partial \mathbf{r}_0} \right) - \mathbb{I} \right] \\
+ &amp; = \underbrace{\frac{1}{2} \left[ \nabla_0 \mathbf{r}_1^T \cdot \nabla_0 \mathbf{r}_1 - \mathbb{I} \right]}_{\mathbf{E}_1} + \underbrace{\frac{1}{2} \left[ \frac{\partial \Delta \mathbf{r}^T}{\partial \mathbf{r}_0} \cdot \frac{\partial \mathbf{r}_1}{\partial \mathbf{r}_0} + \frac{\partial \mathbf{r}_1^T}{\partial \mathbf{r}_0} \cdot \frac{\partial \Delta \mathbf{r}}{\partial \mathbf{r}_0} + \frac{\partial \Delta \mathbf{r}^T}{\partial \mathbf{r}_0} \cdot \frac{\partial \Delta \mathbf{r}}{\partial \mathbf{r}_0} \right]}_{ = \Delta \mathbf{E} } \ ,
 \end{aligned}\end{split}\]</div>
-<p>having written the G-L strain tensor as the sum of a first-order and a second-order contributions, respectively <span class="math notranslate nohighlight">\(\mathbf{E}_1\)</span>, <span class="math notranslate nohighlight">\(\mathbf{E}_2\)</span>, and defined the reference PK-2 tensor as</p>
+<p>with the perturbation of the GL strain tensor containing both linear and quadratic terms in <span class="math notranslate nohighlight">\(\Delta \mathbf{r}\)</span>.</p>
+</div>
+<div class="section" id="perturbed-weak-form">
+<h3><span class="section-number">2.7.3.2. </span>Perturbed Weak Form<a class="headerlink" href="#perturbed-weak-form" title="Permalink to this heading">#</a></h3>
+<p>Substituting the stress decomposition into the weak form:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned}
- \mathbf{\Sigma}_R &amp; = \boldsymbol{\sigma}_1 = \frac{1}{J_1}\mathbf{F}_1 \mathbf{\Sigma}_1 \mathbf{F}_1^T = \frac{1}{J_1}\mathbf{F}_1\left(\tilde{\mathbf{\Sigma}}_R + \mathbb{C} : \mathbf{E}_{(1)} - \boldsymbol{\beta}T_1\right)\mathbf{F}_1^T \\
- \mathbf{F}_1 &amp; = \mathbf{I} + \operatorname{Grad}(\mathbf{s}_1) \\
- \mathbf{E}_{(1)} &amp; = \frac{1}{2}\left(\operatorname{Grad}(\mathbf{s}_1) + \operatorname{Grad}(\mathbf{s}_1)^T + \operatorname{Grad}(\mathbf{s}_1)^T \operatorname{Grad}(\mathbf{s}_1)\right)
-\end{aligned}\end{split}\]</div>
-<p>Here <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_R\)</span> is the PK-2 stress tensor in the updated reference configuration “1” (at the beginning of the new load step), which is equivalent (for equilibrium) to the Cauchy stress tensor at the end of step from 0 to 1.</p>
-<p><strong>todo</strong> <em>Discuss</em></p>
+\[
+\underbrace{-\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \mathbf{r}_1 \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}_R \, dV_1 - \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \mathbf{g}_1 \, dV_1 + \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \mathbf{t}_1 \, dS_1}_{= 0 \text{ (dynamical equil. in config. 1)}}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+-\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \Delta \mathbf{r} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \Delta \tilde{\boldsymbol{\Sigma}} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : (\tilde{\boldsymbol{\Sigma}}_R \cdot \nabla_1 \Delta \mathbf{r}) \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : (\Delta \tilde{\boldsymbol{\Sigma}} \cdot \nabla_1 \Delta \mathbf{r}) \, dV_1
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+- \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \Delta \mathbf{g} \, dV_1 - \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \Delta \mathbf{t}_1 \, dS_1 = 0
+\]</div>
+</div>
+</div>
+<div class="section" id="constitutive-equation-in-updated-lagrangian-method">
+<h2><span class="section-number">2.7.4. </span>Constitutive Equation in Updated Lagrangian Method<a class="headerlink" href="#constitutive-equation-in-updated-lagrangian-method" title="Permalink to this heading">#</a></h2>
 <!--
-Keeping in mind that configuration "1" is the new reference configuration, and droppnig "$\Delta$" in the notation,
+Given the constitutive law relating the Second Piola-Kirchhoff stress ($\text{PK II}$) to the Green-Lagrange strain ($\text{GL}$):
 
-$$\begin{aligned} 
-  \mathbf{F} & = \mathbf{I} + \operatorname{Grad}(\mathbf{s}) \\
-  \mathbf{E} & = \underbrace{\frac{1}{2}\left(\operatorname{Grad}(\mathbf{s}) + \operatorname{Grad}(\mathbf{s})^T\right)}_{\mathbf{E}_1,\text{ linear}} + \underbrace{\frac{1}{2}\operatorname{Grad}(\mathbf{s})^T \operatorname{Grad}(\mathbf{s})}_{\mathbf{E}_2,\text{ quadratic}}
-\end{aligned}$$
+$$
+\boldsymbol{\Sigma} = \mathbb{C} : \mathbf{E} - \beta \Delta T
+$$
 -->
-<p>Momentum equation using the reference configuration “0” as the domain, with <span class="math notranslate nohighlight">\(\rho_0 = J_{0\to e} \rho = J_{0 \to 1} J_{1 \to e} \rho\)</span>, <span class="math notranslate nohighlight">\(\rho_0 = J_{0 \to 1} \rho_1\)</span></p>
+<p>A <strong>constitutive law</strong> relating stress with tensor describing the physical behavior of the system is required to close the mathematical model. As an example, a constitutive law may relate the Second Piola-Kirchhoff stress (<span class="math notranslate nohighlight">\(\text{PK II}\)</span>) to the Green-Lagrange strain (<span class="math notranslate nohighlight">\(\text{GL}\)</span>), <span class="math notranslate nohighlight">\(\boldsymbol\Sigma(\mathbf{E})\)</span>. Constitutive law is usually defined for the reference configuration (i.e. for total Lagrangian approach), and thus some manipulations are required to use it in the updated Lagrangian method. Using the definitions of the PKII w.r.t. the initial reference configuration and w.r.t. the updated reference configuration,</p>
 <div class="math notranslate nohighlight">
-\[\rho_0 \ddot{\mathbf{s}} = \rho_0 \mathbf{g} + \nabla_0 \cdot \boldsymbol\Sigma_n \ ,\]</div>
-<p>with <span class="math notranslate nohighlight">\(\boldsymbol\Sigma_n = \boldsymbol\Sigma \cdot \mathbf{F}^T\)</span>.</p>
-<p><strong>TODO</strong> <em>Review the lines below. Why don’t I like this treatment? It’s not that clear what’s the strong formulation of the problem and the relation between different sets of coordinates/reference configurations where integration is performed</em></p>
+\[\begin{split}\begin{aligned}
+  \boldsymbol\Sigma &amp; = J \mathbf{F}^{-T} \cdot \boldsymbol\sigma \cdot \mathbf{F}^{-1} \qquad \rightarrow \qquad \boldsymbol\sigma = \frac{1}{J} \mathbf{F}^T \cdot \boldsymbol\Sigma \cdot \mathbf{F} \\
+  \widetilde{\boldsymbol\Sigma} &amp; = \widetilde{J} \widetilde{\mathbf{F}}^{-T} \cdot \boldsymbol\sigma \cdot \widetilde{\mathbf{F}}^{-1} \ ,
+\end{aligned}\end{split}\]</div>
+<p>the relation between the two tensors immediately follows (recalling <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{F}_1 \cdot \tilde{\mathbf{F}}\)</span>)</p>
+<div class="math notranslate nohighlight">
+\[
+\tilde{\boldsymbol{\Sigma}} = \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \boldsymbol{\Sigma}(\mathbf{E}) \cdot \mathbf{F}_1^{-1}
+\]</div>
+<p>Note that this is <strong>in general a non-linear relation in <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_1, t)\)</span>, even if <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}(\mathbf{E})\)</span> is linear</strong>, because GL strain tensor conatins quadratic terms <span class="math notranslate nohighlight">\(\frac{\partial \mathbf{r}}{\partial \mathbf{r}_1} \left(\frac{\partial \mathbf{r}}{\partial \mathbf{r}_1}\right)^T\)</span>. Indeed, expanding the Green-Lagrange strain <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> in index notation:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+\{\mathbf{E}\}_{ij} 
+&amp; = \frac{1}{2} \left\{ \frac{\partial x_k}{\partial x_i^0} \frac{\partial x_k}{\partial x_j^0} - \delta_{ij} \right\} = \frac{1}{2} \left[ \mathbf{F} \mathbf{F}^T - \mathbb{I} \right] = \\
+&amp; = \frac{1}{2} \left\{ \frac{\partial x_l^1}{\partial x_i^0} \frac{\partial x_k}{\partial x_l^1} \frac{\partial x_k}{\partial x_m^1} \frac{\partial x_m^1}{\partial x_j^0} - \delta_{ij} \right\} = \frac{1}{2} \left\{ \mathbf{F}_1 \underbrace{\tilde{\mathbf{F}} \tilde{\mathbf{F}}^T}_{\tilde{\mathbf{C}}} \mathbf{F}_1^T - \mathbb{I} \right\} = \\
+&amp; = \underbrace{\frac{1}{2} (\mathbf{F}_1 \cdot \mathbf{F}_1^T - \mathbb{I})}_{\mathbf{E}_{(1)} \text{ reference}} + \underbrace{\frac{1}{2} \mathbf{F}_1 \cdot (\tilde{\mathbf{C}} - \mathbb{I}) \cdot \mathbf{F}_1^T}_{\Delta \mathbf{E}\left(\mathbf{r}(\mathbf{r}_1,t) \right)} \ .
+\end{aligned}\end{split}\]</div>
+<div class="section" id="example-hyperelasticity-via-strain-energy-potential">
+<h3><span class="section-number">2.7.4.1. </span>Example. Hyperelasticity via Strain Energy Potential<a class="headerlink" href="#example-hyperelasticity-via-strain-energy-potential" title="Permalink to this heading">#</a></h3>
+<div class="section" id="constitutive-equation-for-total-lagrangian-method-using-potential">
+<h4><span class="section-number">2.7.4.1.1. </span>Constitutive equation for total Lagrangian method, using potential<a class="headerlink" href="#constitutive-equation-for-total-lagrangian-method-using-potential" title="Permalink to this heading">#</a></h4>
+<p>Let <span class="math notranslate nohighlight">\(\Psi(\mathbf{F})\)</span> be the strain energy potential, with deformation gradient <span class="math notranslate nohighlight">\(\mathbf{F} = \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0}\)</span> and <span class="math notranslate nohighlight">\(J = |\mathbf{F}|\)</span>.</p>
+<p>The Green-Lagrange strain tensor is:</p>
+<div class="math notranslate nohighlight">
+\[
+\text{GL}: \quad \mathbf{E} = \frac{1}{2} \left[ \mathbf{F} \cdot \mathbf{F}^T - \mathbb{I} \right]
+\]</div>
+<p>such that <span class="math notranslate nohighlight">\(|d\mathbf{x}|^2 - |d\mathbf{x}_0|^2 = d\mathbf{x}_0 \cdot \mathbf{F} \mathbf{F}^T \cdot d\mathbf{x}_0 - d\mathbf{x}_0 \cdot d\mathbf{x}_0\)</span>.</p>
+<p>The First and Second Piola-Kirchhoff stresses are:</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\Sigma}^n := \frac{\partial \Psi}{\partial \mathbf{F}} \quad \text{i.e.,} \quad \boldsymbol{\Sigma}^n_{ij} = \frac{\partial \Psi}{\partial F_{ij}}
+\]</div>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\Sigma} := \frac{\partial \Psi}{\partial E_{ij}}
+\]</div>
+<p>Using the chain rule to relate <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}^n\)</span> and <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}\)</span>, with <span class="math notranslate nohighlight">\(E_{kl} = \frac{1}{2} (F_{km} F_{lm} - \delta_{kl})\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\Sigma}^n_{ij} = \frac{\partial \Psi}{\partial F_{ij}} = \frac{\partial \Psi}{\partial E_{kl}} \frac{\partial E_{kl}}{\partial F_{ij}}
+\]</div>
+<p>Computing the derivative of the strain tensor:</p>
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial E_{kl}}{\partial F_{ij}} = \frac{1}{2} \left[ \delta_{ik} \delta_{jm} F_{lm} + F_{km} \delta_{il} \delta_{jm} \right] = \frac{1}{2} \left[ \delta_{ik} F_{lj} + F_{kj} \delta_{il} \right]
+\]</div>
+<p>Substituting back (using symmetry <span class="math notranslate nohighlight">\(E_{lk} = E_{kl}\)</span>):</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\Sigma}^n_{ij} = \frac{1}{2} \frac{\partial \Psi}{\partial E_{kl}} F_{lj} \delta_{ik} + \frac{1}{2} \frac{\partial \Psi}{\partial E_{kl}} F_{kj} \delta_{il} = F_{kj} \underbrace{\frac{\partial \Psi}{\partial E_{ik}}}_{\boldsymbol{\Sigma}_{ik} \text{ (symm.)}}
+\]</div>
+<p>In tensor notation:</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\Sigma}^n = \boldsymbol{\Sigma} \cdot \mathbf{F}
+\]</div>
 </div>
-<div class="section" id="weak-formulation-of-the-problem">
-<h2><span class="section-number">2.7.3. </span>Weak formulation of the problem<a class="headerlink" href="#weak-formulation-of-the-problem" title="Permalink to this heading">#</a></h2>
-<p>Virtual perturbation of strain (in principle, it has no peculiar meaning. This term - that can be interpreted as a virtual perturbation of strain field - appears as a result of the integration by part of the test function <span class="math notranslate nohighlight">\(\delta \mathbf{s}\)</span> - again, it has no meaning in principle. It’s the test function of finite element method, that is usually interpreted as <em>virtual displacement</em> in structure mechanics):</p>
-<div class="math notranslate nohighlight" id="equation-17">
-<span class="eqno">(2.2)<a class="headerlink" href="#equation-17" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{aligned}
-\delta \mathbf{E} &amp;= \frac{1}{2}\left(\operatorname{Grad}(\delta \mathbf{s}) + \operatorname{Grad}(\delta \mathbf{s})^T\right) + \frac{1}{2}\left(\operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s}) + \operatorname{Grad}(\mathbf{s})^T \operatorname{Grad}(\delta \mathbf{s})\right) \\
-&amp;= \frac{1}{2}\left(\operatorname{Grad}(\delta \mathbf{s}) + \operatorname{Grad}(\delta \mathbf{s})^T\right) + \frac{1}{2}\left(\left[\operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s})\right] + \left[\operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s})\right]^T\right)
-\end{aligned}\end{split}\]</div>
-<p>Virtual internal work per unit volume (with intrinsic linearization):</p>
-<div class="math notranslate nohighlight" id="equation-18">
-<span class="eqno">(2.3)<a class="headerlink" href="#equation-18" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{aligned}
-\delta \mathbf{E} : \mathbf{\Sigma} &amp;= \frac{1}{2}\left(\operatorname{Grad}(\delta \mathbf{s}) + \operatorname{Grad}(\delta \mathbf{s})^T\right) : \mathbf{\Sigma} + \frac{1}{2}\left(\operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s}) + \operatorname{Grad}(\mathbf{s})^T \operatorname{Grad}(\delta \mathbf{s})\right) : \mathbf{\Sigma} \\
-&amp;= \operatorname{Grad}(\delta \mathbf{s}) : \mathbf{\Sigma} + \operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s}) : \mathbf{\Sigma} \quad \leftarrow \quad (\text{symmetry of } \mathbf{\Sigma}) \\
-&amp;= \operatorname{Grad}(\delta \mathbf{s}) : \left(\mathbf{\Sigma}_R + \mathbb{C} : \left(\mathbf{E}_1 + \underbrace{\mathbf{E}_2}_{\text{higher order}}\right) - \boldsymbol{\beta}T\right) \\
-&amp;\quad + \operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s}) : \left(\mathbf{\Sigma}_R + \underbrace{\mathbb{C} : \mathbf{E} - \boldsymbol{\beta}T}_{\text{higher order}}\right) \\
-&amp;\cong \operatorname{Grad}(\delta \mathbf{s}) : \left(\mathbf{\Sigma}_R + \mathbb{C} : \mathbf{E}_1 - \boldsymbol{\beta}T\right) + \operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s}) : \mathbf{\Sigma}_R
-\end{aligned}\end{split}\]</div>
-<p>The last term can be further rewritten as:</p>
-<div class="math notranslate nohighlight" id="equation-19">
-<span class="eqno">(2.4)<a class="headerlink" href="#equation-19" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{aligned}
-\operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s}) : \mathbf{\Sigma}_R &amp;= \operatorname{Grad}(\mathbf{s})^T \operatorname{Grad}(\delta \mathbf{s}) : \mathbf{\Sigma}_R \quad \leftarrow \quad (\text{symmetry of } \mathbf{\Sigma}_R) \\
-&amp;= \operatorname{Grad}(\delta \mathbf{s}) : \operatorname{Grad}(\mathbf{s})\mathbf{\Sigma}_R \quad \leftarrow \quad (\text{property of earlier identity})
-\end{aligned}\end{split}\]</div>
-<p>thus the virtual internal work expression becomes:</p>
-<div class="math notranslate nohighlight" id="equation-20">
-<span class="eqno">(2.5)<a class="headerlink" href="#equation-20" title="Permalink to this equation">#</a></span>\[\delta \mathbf{E} : \mathbf{\Sigma} \cong \operatorname{Grad}(\delta \mathbf{s}) : \left(\underbrace{\mathbf{\Sigma}_R}_{\text{reference stress}} + \underbrace{\mathbb{C} : \mathbf{E}_1 - \boldsymbol{\beta}T}_{\text{linear elastic constitutive law}} + \underbrace{\operatorname{Grad}(\mathbf{s})\mathbf{\Sigma}_R}_{\text{preload}}\right)\]</div>
-<p>The VWP becomes:</p>
-<div class="math notranslate nohighlight" id="equation-21">
-<span class="eqno">(2.6)<a class="headerlink" href="#equation-21" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{aligned}
-&amp;\int_V \rho_1 \delta \mathbf{s} \cdot (\mathbf{a}_1 + \Delta \ddot{\mathbf{s}}) \,\mathrm{d}V \\
-&amp;\quad + \int_V \operatorname{Grad}(\delta \mathbf{s}) : \left(\mathbf{\Sigma}_R + \mathbb{C} : \mathbf{E}_1 - \boldsymbol{\beta}T + \operatorname{Grad}(\mathbf{s})\mathbf{\Sigma}_R\right) \,\mathrm{d}V \\
-&amp;= \int_V \rho_1 \delta \mathbf{s} \cdot (\mathbf{B}_1 + \Delta \mathbf{B}) \,\mathrm{d}V + \int_A \delta \mathbf{s} \cdot (\mathbf{P}_1 + \Delta \mathbf{P}) \,\mathrm{d}A
-\end{aligned}\end{split}\]</div>
-<p>with <span class="math notranslate nohighlight">\(\mathbf{a} = \ddot{\mathbf{s}}\)</span> (thus <span class="math notranslate nohighlight">\(\mathbf{a}_1 = \ddot{\mathbf{s}}_1\)</span>). We now use the density at configuration “1”, <span class="math notranslate nohighlight">\(\rho_1 = \rho_0 / J_1\)</span>, since the metrics of the problem have been redefined in such configuration. Similarly, integrals are performed over volume <span class="math notranslate nohighlight">\(V\)</span> and boundary <span class="math notranslate nohighlight">\(A\)</span> as recomputed in configuration “1”. Since configuration “1” was at dynamic equilibrium (i.e. satisfies momentum equation):</p>
-<div class="math notranslate nohighlight" id="equation-22">
-<span class="eqno">(2.7)<a class="headerlink" href="#equation-22" title="Permalink to this equation">#</a></span>\[\int_V \rho_1 \delta \mathbf{s} \cdot \mathbf{a}_1 \,\mathrm{d}V + \int_V \operatorname{Grad}(\delta \mathbf{s}) : \mathbf{\Sigma}_R \,\mathrm{d}V = \int_V \rho_1 \delta \mathbf{s} \cdot \mathbf{B}_1 \,\mathrm{d}V + \int_A \delta \mathbf{s} \cdot \mathbf{P}_1 \,\mathrm{d}A\]</div>
-<p>i.e.:</p>
-<div class="math notranslate nohighlight" id="equation-23">
-<span class="eqno">(2.8)<a class="headerlink" href="#equation-23" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{aligned}
-&amp;\int_V \rho_1 \delta \mathbf{s} \cdot \left(\cancelto{\text{equilibrium}}{\mathbf{a}_1} + \Delta \ddot{\mathbf{s}}\right) \,\mathrm{d}V \\
-&amp;\quad + \int_V \operatorname{Grad}(\delta \mathbf{s}) : \left(\cancelto{\text{equilibrium}}{\mathbf{\Sigma}_R} + \mathbb{C} : \mathbf{E}_1 - \boldsymbol{\beta}T + \operatorname{Grad}(\Delta \mathbf{s})\mathbf{\Sigma}_R\right) \,\mathrm{d}V \\
-&amp;= \int_V \rho_1 \delta \mathbf{s} \cdot \left(\cancelto{\text{equilibrium}}{\mathbf{B}_1} + \Delta \mathbf{B}\right) \,\mathrm{d}V + \int_A \delta \mathbf{s} \cdot \left(\cancelto{\text{equilibrium}}{\mathbf{P}_1} + \Delta \mathbf{P}\right) \,\mathrm{d}A
-\end{aligned}\end{split}\]</div>
-<p>which implies the consistently linearized perturbation problem:</p>
-<div class="math notranslate nohighlight" id="equation-24">
-<span class="eqno">(2.9)<a class="headerlink" href="#equation-24" title="Permalink to this equation">#</a></span>\[\begin{split}\begin{aligned}
-&amp;\int_V \rho_1 \delta \mathbf{s} \cdot \Delta \ddot{\mathbf{s}} \,\mathrm{d}V + \int_V \operatorname{Grad}(\delta \mathbf{s}) : \left(\mathbb{C} : \mathbf{E}_1 - \boldsymbol{\beta}T + \operatorname{Grad}(\Delta \mathbf{s})\mathbf{\Sigma}_R\right) \,\mathrm{d}V \\
-&amp;= \int_V \rho_1 \delta \mathbf{s} \cdot \Delta \mathbf{B} \,\mathrm{d}V + \int_A \delta \mathbf{s} \cdot \Delta \mathbf{P} \,\mathrm{d}A
-\end{aligned}\end{split}\]</div>
-<p>or, dropping “<span class="math notranslate nohighlight">\(\Delta\)</span>” from all terms as done earlier for <span class="math notranslate nohighlight">\(\mathbf{s}\)</span> and <span class="math notranslate nohighlight">\(T\)</span>:</p>
-<div class="math notranslate nohighlight" id="equation-25">
-<span class="eqno">(2.10)<a class="headerlink" href="#equation-25" title="Permalink to this equation">#</a></span>\[\begin{aligned}
-&amp;\int_V \rho_1 \delta \mathbf{s} \cdot \ddot{\mathbf{s}} \,\mathrm{d}V + \int_V \operatorname{Grad}(\delta \mathbf{s}) : \left(\mathbb{C} : \mathbf{E}_1 - \boldsymbol{\beta}T + \operatorname{Grad}(\mathbf{s})\mathbf{\Sigma}_R\right) \,\mathrm{d}V
-= \int_V \rho_1 \delta \mathbf{s} \cdot \mathbf{B} \,\mathrm{d}V + \int_A \delta \mathbf{s} \cdot \mathbf{P} \,\mathrm{d}A
-\end{aligned} \ ,\]</div>
-<p>with <span class="math notranslate nohighlight">\(\mathbf{E}_1 = \frac{1}{2}\left(\operatorname{Grad}(\Delta \mathbf{s}) + \operatorname{Grad}(\Delta \mathbf{s})^T \right)\)</span> (<strong>todo</strong> <em>which set of coordinates?</em>)</p>
-<p><strong>Non-linear problems.</strong> The previously neglected terms, indicated as “higher-order”, actually represent the residual of a hypothetical nonlinear problem after linearization. When neglected, the problem is linear (actually, <em>consistently linearized</em>). Otherwise, the solution of the linear problem must be repeated until convergence, e.g. using Newton–Raphson.</p>
-<p><strong>todo</strong> Write the Newton-Raphson algorithm for such a thermo-structural problem</p>
-<p>The internal work term that contains <span class="math notranslate nohighlight">\(\mathbf{\Sigma}_R\)</span>, namely <span class="math notranslate nohighlight">\(\operatorname{Grad}(\delta \mathbf{s})^T \operatorname{Grad}(\mathbf{s}) : \mathbf{\Sigma}_R\)</span>, represents a prestress contribution, whose (linear) dependence on the configuration, the <span class="math notranslate nohighlight">\(\operatorname{Grad}(\mathbf{s})\)</span> term, is introduced by the nonlinear portion of <span class="math notranslate nohighlight">\(\delta \mathbf{E}\)</span>, namely <span class="math notranslate nohighlight">\(\delta \mathbf{E}_2\)</span>. As such, when the reference stress is not zero, a prestress contribution to the stiffness of the system may be present.</p>
-<p>Later on, this term will be consistently developed for structural models of interest; specifically, for the beam and the plate structural models.</p>
-<!--
-```[cite: 1, 2, 3]
---></div>
-<div class="section" id="finite-element-method">
-<h2><span class="section-number">2.7.4. </span>Finite element method<a class="headerlink" href="#finite-element-method" title="Permalink to this heading">#</a></h2>
-<ul class="simple">
-<li><p>Mass matrix</p></li>
-<li><p>Stiffness matrix</p></li>
-<li><p><em>grad</em> matrix for thermal strain</p></li>
-<li><p>pre-stress matrix</p></li>
-<li><p>load vectors</p></li>
-</ul>
+<div class="section" id="transform-to-the-updated-configuration">
+<h4><span class="section-number">2.7.4.1.2. </span>Transform to the Updated Configuration<a class="headerlink" href="#transform-to-the-updated-configuration" title="Permalink to this heading">#</a></h4>
+<p>For the reference state <span class="math notranslate nohighlight">\(1\)</span> with <span class="math notranslate nohighlight">\(\mathbf{F}_1 = \frac{\partial \mathbf{r}_1}{\partial \mathbf{r}_0}\)</span> and <span class="math notranslate nohighlight">\(J_1 = |\mathbf{F}_1|\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\boldsymbol{\boldsymbol{\Sigma}}_1 = \frac{1}{J_1} \mathbf{F}_1^T \cdot \boldsymbol{\Sigma}_1 \cdot \mathbf{F}_1 \quad (\text{from } 0 \text{ to } 1)
+\]</div>
+<p>From <span class="math notranslate nohighlight">\(1\)</span> onwards (using <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span> coordinates):</p>
+<div class="math notranslate nohighlight">
+\[
+\tilde{\mathbf{F}} = \mathbb{I} + \nabla_1 \Delta \mathbf{r}, \quad \mathbf{F} = \mathbf{F}_1 \cdot \tilde{\mathbf{F}}, \quad J = J_1 \tilde{J}
+\]</div>
+<p>With the definitions:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}
+\tilde{\boldsymbol{\Sigma}}^n = \tilde{J} \tilde{\mathbf{F}}^{-T} \cdot \boldsymbol{\boldsymbol{\Sigma}} \\
+\tilde{\boldsymbol{\Sigma}} = \tilde{\boldsymbol{\Sigma}}^n \cdot \tilde{\mathbf{F}}^{-1}
+\end{cases}
+\quad \text{and} \quad
+\begin{cases}
+\boldsymbol{\Sigma}^n = J \mathbf{F}^{-T} \cdot \boldsymbol{\boldsymbol{\Sigma}} \\
+\boldsymbol{\Sigma} = \boldsymbol{\Sigma}^n \cdot \mathbf{F}^{-1}
+\end{cases}
+\end{split}\]</div>
+<p>Thus, the updated Second Piola-Kirchhoff stress is:
+$<span class="math notranslate nohighlight">\(
+\tilde{\boldsymbol{\Sigma}} = \tilde{J} \tilde{\mathbf{F}}^{-T} \cdot \boldsymbol{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}}^{-1} = \tilde{J} \tilde{\mathbf{F}}^{-T} \cdot \left( \frac{1}{J} \mathbf{F}^T \cdot \boldsymbol{\Sigma} \cdot \mathbf{F} \right) \cdot \tilde{\mathbf{F}}^{-1}
+\)</span>$</p>
+<p>Since <span class="math notranslate nohighlight">\(J = J_1 \tilde{J}\)</span> and <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{F}_1 \cdot \tilde{\mathbf{F}}\)</span>, this simplifies to:</p>
+<div class="math notranslate nohighlight">
+\[
+\tilde{\boldsymbol{\Sigma}} = \frac{1}{J_1} \mathbf{F}_1^T \cdot \boldsymbol{\Sigma} \cdot \mathbf{F}_1^{-1}
+\]</div>
+<p><em>(Note: verify transpose conventions against your specific codebase/textbook, as <span class="math notranslate nohighlight">\(\tilde{\mathbf{F}}^{-T} \mathbf{F}^T = \tilde{\mathbf{F}}^{-T} \tilde{\mathbf{F}}^T \mathbf{F}_1^T = \mathbf{F}_1^T\)</span>.)</em></p>
 </div>
-<div class="section" id="balance-equations-in-reference-space">
-<h2><span class="section-number">2.7.5. </span>Balance equations in reference space<a class="headerlink" href="#balance-equations-in-reference-space" title="Permalink to this heading">#</a></h2>
-<p>A material point of the continuum, labeled with the coordinates <span class="math notranslate nohighlight">\(\mathbf{r}_0\)</span> describing the system in its reference configuration (or in reference space? What’s the better way to call it?) is in <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_0,t)\)</span> in the physical space. The density of the continuum in <span class="math notranslate nohighlight">\(\mathbf{r}\)</span> at time <span class="math notranslate nohighlight">\(t\)</span> is <span class="math notranslate nohighlight">\(\rho(\mathbf{r},t)\)</span>. Introducing the relation <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_0,t)\)</span> into the mathematical relation representing density as a function of position in physical space, gives the relation representing density as a function of the reference configuration, <span class="math notranslate nohighlight">\(\rho(\mathbf{r}(\mathbf{r}_0,t),t)\)</span>. Let <span class="math notranslate nohighlight">\(J(\mathbf{r}_0,t) := \left| \nabla_0 \mathbf{r}(\mathbf{r}_0,t) \right|\)</span> the Jacobian of the transformation. Mass and momentum equation in physical space</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned}
- D_t \rho &amp; = - \rho \nabla \cdot \mathbf{v} \\
- \rho D_t \mathbf{v} &amp; = \rho \mathbf{g} + \nabla \cdot \boldsymbol\sigma \\
-\end{aligned}\end{split}\]</div>
-<p>can be transformed in balance equations w.r.t. coordinates in the reference space, using <span class="math notranslate nohighlight">\(D_t J = \frac{1}{J} \nabla \cdot \mathbf{v}\)</span>, and <span class="math notranslate nohighlight">\(\rho^0(\mathbf{r}_0) = \rho(\mathbf{r}(\mathbf{r}_0, t), t) J(\mathbf{r}_0, t)\)</span> after multiplying by <span class="math notranslate nohighlight">\(J\)</span> the momentum equation,</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned}
- D_t \left( \rho \, J \right) &amp; = 0 \\
- \rho^0 D_t \mathbf{v} &amp; = \rho^0 \mathbf{g} + \nabla_0 \cdot \boldsymbol\Sigma_n
-\end{aligned}\end{split}\]</div>
-<p><strong>Stress measurements.</strong> Cauchy stress tensor <span class="math notranslate nohighlight">\(\boldsymbol\sigma(\mathbf{r},t)\)</span> in physical space. In reference space:</p>
+<div class="section" id="invert-linearize-the-constitutive-equation">
+<h4><span class="section-number">2.7.4.1.3. </span>Invert / Linearize the Constitutive Equation<a class="headerlink" href="#invert-linearize-the-constitutive-equation" title="Permalink to this heading">#</a></h4>
+<p>Starting from <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma} = \frac{\partial \Psi}{\partial \mathbf{E}}\)</span>:</p>
 <ul class="simple">
-<li><p>normal stress tensor, <span class="math notranslate nohighlight">\(\boldsymbol\Sigma_n = J \mathbf{F}^{-T} \cdot \boldsymbol\sigma\)</span>, with <span class="math notranslate nohighlight">\(\left\{ \mathbf{F} \right\}_{ij} = \left\{ \nabla_0 \mathbf{r} \right\}_{ij} = \partial^0_j r_j\)</span> the gradient of the transformation of the configuration from the reference to the physical space</p></li>
-<li><p>Second Piola-Kirchhoff tensor, <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = \boldsymbol\Sigma_n \cdot \mathbf{F}^{-1}\)</span>, and the inverse relation reads <span class="math notranslate nohighlight">\(\boldsymbol\Sigma_n = \boldsymbol\Sigma \cdot \mathbf{F}\)</span>. Thus the relation between PK-2 and Cauchy stress tensor reads <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = J \mathbf{F}^{-T} \cdot \boldsymbol\sigma \cdot \mathbf{F}^{-1}\)</span>, or <span class="math notranslate nohighlight">\(\boldsymbol\sigma = \tfrac{1}{J} \mathbf{F}^T \cdot \boldsymbol\Sigma \cdot \mathbf{F}\)</span></p></li>
+<li><p>If <span class="math notranslate nohighlight">\(\Delta \mathbf{E} = 0 \implies \boldsymbol{\Sigma}(\mathbf{E}_1) = \boldsymbol{\Sigma}_1\)</span>.</p></li>
 </ul>
-<p>The components of the inverse gradient are <span class="math notranslate nohighlight">\(\left\{ \mathbf{F}^{-1} \right\}_{ij} = \partial_i r^0_j\)</span> (since <span class="math notranslate nohighlight">\(\left\{ \mathbf{F}^{-1} \right\}_{ij} \left\{ \mathbf{F} \right\}_{jk} = \partial_i r^0_j \partial^0_j r_k = \delta_{ik}\)</span>).</p>
-<p><strong>Variational principles, FEM, and energy conjugation.</strong> Weak formulation of the momentum equation in the reference space reads</p>
+<p>Linearizing around <span class="math notranslate nohighlight">\(\mathbf{E}_1\)</span>:</p>
 <div class="math notranslate nohighlight">
-\[\text{Find $\mathbf{s}$ s.t. } \quad 0 = \int_{\mathbf{r}_0 \in V_0} \mathbf{w} \cdot \left\{ - \rho^0 D_{tt} \mathbf{s} + \rho^0 \mathbf{g} + \nabla_0 \cdot \boldsymbol\Sigma_n \right\} \quad , \quad \text{$\forall \mathbf{w}$} \ .\]</div>
-<p>Integration by part of the stress contribution, using Cartesian coordinates in the reference space and index notation, gives</p>
+\[
+\boldsymbol{\Sigma}(\mathbf{E}) = \boldsymbol{\Sigma}(\mathbf{E}_1) + \Delta \mathbf{E} : \left. \frac{\partial \boldsymbol{\Sigma}}{\partial \mathbf{E}} \right|_{\mathbf{E}_1}
+\]</div>
+<p>In index notation:</p>
 <div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned}
-  \int_{\mathbf{r}_0 \in V_0} \mathbf{w} \cdot \nabla_0 \cdot \boldsymbol\Sigma_n 
-  &amp; = \int_{\mathbf{r}_0 \in V_0} w_i \partial^0_j \Sigma^n_{ji} = \\
-  &amp; = \oint_{\mathbf{r}_0 \in \partial S_0} n^0_j \Sigma^n_{ji} w_i - \int_{\mathbf{r}_0 \in V_0} \partial^0_j w_i \Sigma^n_{ji} = \\
-  &amp; = \oint_{\mathbf{r}_0 \in \partial S_0} \underbrace{ \mathbf{n}^0 \cdot \boldsymbol\Sigma_n }_{\mathbf{t}_{\mathbf{n}}^0} \cdot \mathbf{w} - \int_{\mathbf{r}_0 \in V_0} \nabla_0 \mathbf{w} : \boldsymbol\Sigma_n \ .
-\end{aligned}\end{split}\]</div>
-<p>The volume contribution gives energy conjugation</p>
-<div class="math notranslate nohighlight">
-\[\nabla_0 \mathbf{w} : \boldsymbol\Sigma_n = \partial^0_j w_i \Sigma^n_{ij} = \partial^0_j w_i \Sigma_{ik} \partial_k^0 r_j = \frac{1}{2} \left( \partial^0_j w_i \partial_k^0 r_j +  \partial^0_j w_k \partial_i^0 r_j \right) \Sigma_{ik} = \frac{1}{2} \left( \nabla_0^T \mathbf{w} \cdot \nabla_0^T \mathbf{r} + \nabla_0 \mathbf{r} \cdot \nabla_0 \mathbf{w} \right) : \boldsymbol\Sigma \ ,\]</div>
-<p>having exploited the symmetry of the second Piola-Kirchhoff tensor, <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = \boldsymbol\Sigma^T\)</span>.</p>
-<p><strong>todo</strong> 1) Check indices in the tensor operations; 2) highlight analogy of the tensor <span class="math notranslate nohighlight">\(\mathbf{W}\)</span> with Green-Lagrange strain tensor</p>
-<p><strong>Constitutive law, in reference space.</strong> <span class="math notranslate nohighlight">\(\boldsymbol\Sigma = \mathbf{C} : \mathbf{E} - \boldsymbol\beta T\)</span>, with <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> being the Green-Lagrange strain tensor.</p>
-<p><strong>Updated reference configuration.</strong> Let configuration “1” of the system satisfy the equations of motion. Let’s introduce a new space for this configuration and a new set of coordinates <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span>.</p>
-<div class="math notranslate nohighlight">
-\[\begin{split}\begin{aligned}
- \rho^1 \, J_{0 \to 1} &amp; = \rho^0 \\
- \rho^0 D_t \mathbf{v} &amp; = \rho^0 \mathbf{g} + \nabla_0 \cdot \boldsymbol\Sigma_n
-\end{aligned}\end{split}\]</div>
-<p><strong>Mass equation</strong></p>
-<div class="math notranslate nohighlight">
-\[\frac{D \rho}{Dt} = - \rho \nabla \cdot \mathbf{v}\]</div>
-<div class="math notranslate nohighlight">
-\[\frac{D ( \rho J )}{D t} = 0\]</div>
-<div class="math notranslate nohighlight">
-\[\rho J_{0 \to ph} = \rho^0\]</div>
-<div class="math notranslate nohighlight">
-\[\rho_1 J_{0 \to 1} = \rho^0\]</div>
-<div class="math notranslate nohighlight">
-\[\rho = J^{-1}_{0 \to ph} J_{0 \to 1} \rho_1\]</div>
+\[
+\boldsymbol{\Sigma}_{ij}(\mathbf{E}_1 + \Delta \mathbf{E}) = \boldsymbol{\Sigma}_{ij}^{(1)} + \Delta E_{kl} \left. \frac{\partial \boldsymbol{\Sigma}_{ij}}{\partial E_{kl}} \right|_{\mathbf{E}_1} = \boldsymbol{\Sigma}_{ij}^{(1)} + \Delta E_{kl} \left. \frac{\partial^2 \Psi}{\partial E_{ij} \partial E_{kl}} \right|_{\mathbf{E}_1}
+\]</div>
+</div>
+</div>
 </div>
 </div>
 
@@ -731,11 +862,31 @@ $$\begin{aligned}
   </div>
   <nav class="bd-toc-nav page-toc">
     <ul class="visible nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configurations">2.7.1. Configurations</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#deformed-configuration-as-the-new-reference-configuration">2.7.2. Deformed configuration as the new reference configuration</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation-of-the-problem">2.7.3. Weak formulation of the problem</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finite-element-method">2.7.4. Finite element method</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#balance-equations-in-reference-space">2.7.5. Balance equations in reference space</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#total-lagrangian-method">2.7.1. Total Lagrangian method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#strong-formulation">2.7.1.1. Strong formulation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation">2.7.1.2. Weak formulation</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#updated-lagrangian-method">2.7.2. Updated Lagrangian Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gradient-transformation">2.7.2.1. Gradient Transformation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#transformation-of-the-internal-work-term">2.7.2.2. Transformation of the Internal Work Term</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weak-formulation-of-the-problem-w-r-t-the-updated-reference-configuration">2.7.2.3. Weak formulation of the problem, w.r.t.the updated reference configuration</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-configurations-starting-from-the-updated-reference-configuration-1">2.7.3. New configurations starting from the updated reference configuration (1)</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-law-and-strain-expansion">2.7.3.1. Constitutive Law and Strain Expansion</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perturbed-weak-form">2.7.3.2. Perturbed Weak Form</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-equation-in-updated-lagrangian-method">2.7.4. Constitutive Equation in Updated Lagrangian Method</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#example-hyperelasticity-via-strain-energy-potential">2.7.4.1. Example. Hyperelasticity via Strain Energy Potential</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-equation-for-total-lagrangian-method-using-potential">2.7.4.1.1. Constitutive equation for total Lagrangian method, using potential</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#transform-to-the-updated-configuration">2.7.4.1.2. Transform to the Updated Configuration</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#invert-linearize-the-constitutive-equation">2.7.4.1.3. Invert / Linearize the Constitutive Equation</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
