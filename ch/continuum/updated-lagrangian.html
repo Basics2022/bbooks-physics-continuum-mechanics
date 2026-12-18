@@ -477,8 +477,11 @@ document.write(`
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-configurations-starting-from-the-updated-reference-configuration-1">2.7.3. New configurations starting from the updated reference configuration (1)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-law-and-strain-expansion">2.7.3.1. Constitutive Law and Strain Expansion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perturbed-weak-form">2.7.3.2. Perturbed Weak Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-of-the-problem">2.7.3.1. Linearization of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-of-the-internal-stress">2.7.3.1.1. Linearization of the internal stress</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-problem">2.7.3.1.2. Linearized problem</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-equation-in-updated-lagrangian-method">2.7.4. Constitutive Equation in Updated Lagrangian Method</a><ul class="nav section-nav flex-column">
@@ -604,7 +607,7 @@ document.write(`
 <p>since <span class="math notranslate nohighlight">\(J dV_0 = J_1 \tilde{J} (J_1^{-1} dV_1) = \tilde{J} dV_1\)</span>. Thus, defining the updated nominal stress, <span class="math notranslate nohighlight">\(\widetilde{\boldsymbol\Sigma} = \widetilde{J} \widetilde{\mathbf{F}}^{-T} \cdot \boldsymbol\sigma\)</span>, the internal stress contribution to the weak formulation of the problem becomes</p>
 <div class="math notranslate nohighlight">
 \[
-\int_{\mathbf{r}_0 \in \Omega_0} \nabla_0 \mathbf{w} : \boldsymbol{\Sigma}^n \, dV_0 = \int_{\mathbf{r}_1 \in \Omega_1} \frac{\partial w_k}{\partial x_j^1} \tilde{J} \frac{\partial x_j^1}{\partial x_l} \boldsymbol{\Sigma}_{lk} dV_1 = \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \widetilde{\boldsymbol{\Sigma}}^n \, dV_1 \ .
+\int_{\mathbf{r}_0 \in \Omega_0} \nabla_0 \mathbf{w} : \boldsymbol{\Sigma}^n \, dV_0 = \int_{\mathbf{r}_1 \in \Omega_1} \frac{\partial w_k}{\partial x_j^1} \widetilde{J} \frac{\partial x_j^1}{\partial x_l} \boldsymbol{\Sigma}_{lk} dV_1 = \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \widetilde{\boldsymbol{\Sigma}}^n \, dV_1 \ .
 \]</div>
 </div>
 <div class="section" id="weak-formulation-of-the-problem-w-r-t-the-updated-reference-configuration">
@@ -612,65 +615,118 @@ document.write(`
 <p>Thus, the weak form of the momentum equation becomes:</p>
 <div class="math notranslate nohighlight">
 \[
-\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \mathbf{r} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}^n \, dV_1 = \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \mathbf{g} \, dV_1 + \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \mathbf{t}_1 \, dS_1
+\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \mathbf{r} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \widetilde{\boldsymbol{\Sigma}}^n \, dV_1 = \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \mathbf{g} \, dV_1 + \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \mathbf{t}_1 \, dS_1
 \]</div>
+<p>Now, this is a <strong>non linear problem</strong> in <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_1,t)\)</span>, that needs a constitutive relation <span class="math notranslate nohighlight">\(\widetilde{\boldsymbol\Sigma}(\mathbf{r})\)</span> for closure (then <span class="math notranslate nohighlight">\(\widetilde{\boldsymbol\Sigma}^n = \widetilde{\boldsymbol\Sigma} \cdot \widetilde{\mathbf{F}}\)</span>). As shown below, the constitutive equation is defined for the original reference configuration <span class="math notranslate nohighlight">\(\boldsymbol\Sigma(\mathbf{E})\)</span>, and then</p>
+<div class="math notranslate nohighlight">
+\[
+\widetilde{\boldsymbol{\Sigma}} = \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \boldsymbol{\Sigma}(\mathbf{E}) \cdot \mathbf{F}_1^{-1}
+\]</div>
+<p>with <span class="math notranslate nohighlight">\(\mathbf{E} = \mathbf{E}_1 + \Delta \mathbf{E}\)</span>, and</p>
+<div class="math notranslate nohighlight">
+\[\Delta \mathbf{E} = \frac{1}{2} \mathbf{F}_1 \cdot (\widetilde{\mathbf{F}} \cdot \widetilde{\mathbf{F}}^T - \mathbb{I}) \cdot \mathbf{F}_1^T \ .\]</div>
 </div>
 </div>
 <div class="section" id="new-configurations-starting-from-the-updated-reference-configuration-1">
 <h2><span class="section-number">2.7.3. </span>New configurations starting from the updated reference configuration (1)<a class="headerlink" href="#new-configurations-starting-from-the-updated-reference-configuration-1" title="Permalink to this heading">#</a></h2>
-<p>Let the current position be perturbed around the reference state <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span>:</p>
-<div class="math notranslate nohighlight">
-\[
-\mathbf{r} = \mathbf{r}_1 + \delta \mathbf{r}(\mathbf{r}_1, t) \implies \tilde{\mathbf{F}} = \nabla_1 \mathbf{r} = \mathbb{I} + \nabla_1 \delta \mathbf{r}
-\]</div>
-<p>With <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}}^n = \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}}\)</span> and <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}} := \tilde{\boldsymbol{\Sigma}}^n \cdot \tilde{\mathbf{F}}^{-1}\)</span> (where <span class="math notranslate nohighlight">\(\boldsymbol{\boldsymbol{\Sigma}} = \frac{1}{\tilde{J}} \tilde{\mathbf{F}}^T \cdot \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}}\)</span> is the Cauchy stress in the physical configuration <span class="math notranslate nohighlight">\(0 \to 1 \to \text{ph}\)</span>).</p>
-<p>Let the stress be decomposed into the reference stress in <span class="math notranslate nohighlight">\(\Omega_1\)</span> and a perturbation:</p>
-<div class="math notranslate nohighlight">
-\[
-\tilde{\boldsymbol{\Sigma}} = \tilde{\boldsymbol{\Sigma}}_R + \Delta \tilde{\boldsymbol{\Sigma}}
-\]</div>
-<p>where <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}}_R\)</span> is the reference stress in <span class="math notranslate nohighlight">\(\Omega_1\)</span> (i.e., <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}} = \tilde{\boldsymbol{\Sigma}}_R\)</span> for <span class="math notranslate nohighlight">\(\Delta \mathbf{r} = \mathbf{0}\)</span>, so <span class="math notranslate nohighlight">\(\tilde{\boldsymbol{\Sigma}}_R = \boldsymbol{\boldsymbol{\Sigma}}_1 = \frac{1}{J_1} \mathbf{F}_1^T \cdot \boldsymbol{\Sigma}_1 \cdot \mathbf{F}_1\)</span>).</p>
-<p>Expanding the internal work integrand:</p>
-<div class="math notranslate nohighlight">
-\[
-\nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}^n = \nabla_1 \mathbf{w} : \left[ \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}} \right] = \nabla_1 \mathbf{w} : \left[ (\tilde{\boldsymbol{\Sigma}}_R + \Delta \tilde{\boldsymbol{\Sigma}}) \cdot (\mathbb{I} + \nabla_1 \Delta \mathbf{r}) \right]
-\]</div>
+<p>Now, let the current position be perturbed around the reference state <span class="math notranslate nohighlight">\(\mathbf{r}_1\)</span> (known), s.t. the primary unknown becomes <span class="math notranslate nohighlight">\(\delta \mathbf{r}(\mathbf{r}_1,t)\)</span></p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
-= \underbrace{\nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}_R}_{\text{0th order}} + \underbrace{\nabla_1 \mathbf{w} : \Delta \tilde{\boldsymbol{\Sigma}}}_{\substack{\text{1st order} \\ \text{Elastic/dissip.}}} + \underbrace{\nabla_1 \mathbf{w} : (\tilde{\boldsymbol{\Sigma}}_R \cdot \nabla_1 \Delta \mathbf{r})}_{\substack{\text{1st order} \\ \text{Pre-stress}}} + \underbrace{\nabla_1 \mathbf{w} : (\Delta \tilde{\boldsymbol{\Sigma}} \cdot \nabla_1 \Delta \mathbf{r})}_{\text{2nd order}}
+\mathbf{r} = \mathbf{r}_1 + \delta \mathbf{r}(\mathbf{r}_1, t) \quad \rightarrow \quad 
+\begin{aligned}
+\widetilde{\mathbf{F}} &amp; = \nabla_1 \mathbf{r} = \mathbb{I} + \nabla_1 \delta \mathbf{r} = \mathbf{I} + \delta \widetilde{\mathbf{F}} \\
+\Delta \mathbf{E} &amp; = \frac{1}{2} \left( \delta \widetilde{\mathbf{F}} + \delta \widetilde{\mathbf{F}}^T + \delta \widetilde{\mathbf{F}} \cdot \delta \widetilde{\mathbf{F}}^T \right) \\
+\end{aligned}
 \end{split}\]</div>
-<p>(In index notation, the 2nd order term is <span class="math notranslate nohighlight">\(\frac{\partial w_j}{\partial x_i^1} \Delta \tilde{\boldsymbol{\Sigma}}_{ik} \frac{\partial \Delta r_k}{\partial x_k^1}\)</span>.)</p>
-<div class="section" id="constitutive-law-and-strain-expansion">
-<h3><span class="section-number">2.7.3.1. </span>Constitutive Law and Strain Expansion<a class="headerlink" href="#constitutive-law-and-strain-expansion" title="Permalink to this heading">#</a></h3>
-<p>For a linear constitutive law <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma} = \mathbb{C} : \mathbf{E} - \beta \Delta T\)</span>:</p>
-<div class="math notranslate nohighlight">
-\[
-\boldsymbol{\Sigma}(\mathbf{r}_0, t) = \mathbb{C} : \frac{1}{2} \left[ \left( \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0} \right)^T \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0} - \mathbb{I} \right] - \beta \Delta T
-\]</div>
-<p>Substituting <span class="math notranslate nohighlight">\(\mathbf{r} = \mathbf{r}_1 + \Delta \mathbf{r}\)</span> into the Green-Lagrange strain tensor <span class="math notranslate nohighlight">\(\mathbf{E}\)</span>:</p>
+<div class="section" id="linearization-of-the-problem">
+<h3><span class="section-number">2.7.3.1. </span>Linearization of the problem<a class="headerlink" href="#linearization-of-the-problem" title="Permalink to this heading">#</a></h3>
+<p>Linearization of the problem is useful both for solving small-displacement problems around the new reference configuration, and for solving non-linear problems through iterative algorithms.</p>
+<div class="section" id="linearization-of-the-internal-stress">
+<h4><span class="section-number">2.7.3.1.1. </span>Linearization of the internal stress<a class="headerlink" href="#linearization-of-the-internal-stress" title="Permalink to this heading">#</a></h4>
 <div class="math notranslate nohighlight">
 \[\begin{split}\begin{aligned}
+ \widetilde{\boldsymbol\Sigma}^n 
+ &amp; = \widetilde{\boldsymbol\Sigma} \cdot \widetilde{\mathbf{F}} = \\
+ &amp; = \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \boldsymbol\Sigma(\mathbf{E}_1 + \Delta \mathbf{E}) \cdot \mathbf{F}_1^{-1} \cdot \left( \mathbf{I} + \delta \widetilde{\mathbf{F}} \right) = \\
+ &amp; \simeq  \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \left\{ \boldsymbol\Sigma(\mathbf{E}_1) + \Delta \mathbf{E} : \left.\frac{\partial \boldsymbol\Sigma}{\partial \mathbf{E}}\right|_{1} \right\} \cdot \mathbf{F}_1^{-1} \cdot \left( \mathbf{I} + \delta \widetilde{\mathbf{F}} \right) = \\
+ &amp; =  \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \boldsymbol\Sigma_1 \cdot \mathbf{F}_1^{-1} + \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \boldsymbol\Sigma_1 \cdot \mathbf{F}_1^{-1} \cdot \delta \widetilde{\mathbf{F}} + 
+  \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \left[ \frac{1}{2} \left( \delta \widetilde{\mathbf{F}} + \delta \widetilde{\mathbf{F}}^T \right)  : \left.\frac{\partial \boldsymbol\Sigma}{\partial \mathbf{E}}\right|_1 \right] \cdot \mathbf{F}_1^{-1} = \\
+&amp; = \underbrace{\boldsymbol\sigma_1}_{\text{ref. config.(1)}} + \underbrace{\boldsymbol\sigma_1 \cdot \delta \widetilde{\mathbf{F}}}_{\text{pre-stress}} + \underbrace{\delta \widetilde{\boldsymbol\Sigma}}_{\text{linear term}}
+\end{aligned}\end{split}\]</div>
+</div>
+<div class="section" id="linearized-problem">
+<h4><span class="section-number">2.7.3.1.2. </span>Linearized problem<a class="headerlink" href="#linearized-problem" title="Permalink to this heading">#</a></h4>
+<div class="math notranslate nohighlight">
+\[\begin{split}\begin{aligned}
+0 &amp; \simeq \underbrace{-\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \mathbf{r}_1 \, dV_1 - \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \boldsymbol\sigma_1 \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \mathbf{g}_1 \, dV_1 + \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \mathbf{t}_1 \, dS_1}_{= 0 \text{ (dynamical equil. in config. 1)}} \\
+ &amp; -\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \delta \mathbf{r} \, dV_1 - \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \left( \boldsymbol\sigma_1 \cdot  \delta \widetilde{\mathbf{F}} \right) \, dV_1 - \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \delta \widetilde{\boldsymbol{\Sigma}} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \delta \mathbf{g} \, dV_1 + \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \delta \mathbf{t} \, dS_1
+\end{aligned}\end{split}\]</div>
+<div class="highlight-{.callout-note notranslate"><div class="highlight"><pre><span></span>#### Old version
+
+Let the current position be perturbed around the reference state $\mathbf{r}_1$:
+
+$$
+\mathbf{r} = \mathbf{r}_1 + \delta \mathbf{r}(\mathbf{r}_1, t) \implies \tilde{\mathbf{F}} = \nabla_1 \mathbf{r} = \mathbb{I} + \nabla_1 \delta \mathbf{r}
+$$
+
+With $\tilde{\boldsymbol{\Sigma}}^n = \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}}$ and $\tilde{\boldsymbol{\Sigma}} := \tilde{\boldsymbol{\Sigma}}^n \cdot \tilde{\mathbf{F}}^{-1}$ (where $\boldsymbol{\boldsymbol{\Sigma}} = \frac{1}{\tilde{J}} \tilde{\mathbf{F}}^T \cdot \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}}$ is the Cauchy stress in the physical configuration $0 \to 1 \to \text{ph}$).
+
+Let the stress be decomposed into the reference stress in $\Omega_1$ and a perturbation:
+
+$$
+\tilde{\boldsymbol{\Sigma}} = \tilde{\boldsymbol{\Sigma}}_R + \Delta \tilde{\boldsymbol{\Sigma}}
+$$
+
+where $\tilde{\boldsymbol{\Sigma}}_R$ is the reference stress in $\Omega_1$ (i.e., $\tilde{\boldsymbol{\Sigma}} = \tilde{\boldsymbol{\Sigma}}_R$ for $\Delta \mathbf{r} = \mathbf{0}$, so $\tilde{\boldsymbol{\Sigma}}_R = \boldsymbol{\boldsymbol{\Sigma}}_1 = \frac{1}{J_1} \mathbf{F}_1^T \cdot \boldsymbol{\Sigma}_1 \cdot \mathbf{F}_1$).
+
+Expanding the internal work integrand:
+
+$$
+\nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}^n = \nabla_1 \mathbf{w} : \left[ \tilde{\boldsymbol{\Sigma}} \cdot \tilde{\mathbf{F}} \right] = \nabla_1 \mathbf{w} : \left[ (\tilde{\boldsymbol{\Sigma}}_R + \Delta \tilde{\boldsymbol{\Sigma}}) \cdot (\mathbb{I} + \nabla_1 \Delta \mathbf{r}) \right]
+$$
+
+$$
+= \underbrace{\nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}_R}_{\text{0th order}} + \underbrace{\nabla_1 \mathbf{w} : \Delta \tilde{\boldsymbol{\Sigma}}}_{\substack{\text{1st order} \\ \text{Elastic/dissip.}}} + \underbrace{\nabla_1 \mathbf{w} : (\tilde{\boldsymbol{\Sigma}}_R \cdot \nabla_1 \Delta \mathbf{r})}_{\substack{\text{1st order} \\ \text{Pre-stress}}} + \underbrace{\nabla_1 \mathbf{w} : (\Delta \tilde{\boldsymbol{\Sigma}} \cdot \nabla_1 \Delta \mathbf{r})}_{\text{2nd order}}
+$$
+
+(In index notation, the 2nd order term is $\frac{\partial w_j}{\partial x_i^1} \Delta \tilde{\boldsymbol{\Sigma}}_{ik} \frac{\partial \Delta r_k}{\partial x_k^1}$.)
+
+### Constitutive Law and Strain Expansion
+
+For a linear constitutive law $\boldsymbol{\Sigma} = \mathbb{C} : \mathbf{E} - \beta \Delta T$:
+
+$$
+\boldsymbol{\Sigma}(\mathbf{r}_0, t) = \mathbb{C} : \frac{1}{2} \left[ \left( \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0} \right)^T \frac{\partial \mathbf{r}}{\partial \mathbf{r}_0} - \mathbb{I} \right] - \beta \Delta T
+$$
+
+Substituting $\mathbf{r} = \mathbf{r}_1 + \Delta \mathbf{r}$ into the Green-Lagrange strain tensor $\mathbf{E}$:
+
+$$\begin{aligned}
 \mathbf{E} 
  &amp;= \frac{1}{2} \left[ \left( \frac{\partial (\mathbf{r}_1 + \Delta \mathbf{r})}{\partial \mathbf{r}_0} \right)^T \left( \frac{\partial (\mathbf{r}_1 + \Delta \mathbf{r})}{\partial \mathbf{r}_0} \right) - \mathbb{I} \right] \\
  &amp; = \underbrace{\frac{1}{2} \left[ \nabla_0 \mathbf{r}_1^T \cdot \nabla_0 \mathbf{r}_1 - \mathbb{I} \right]}_{\mathbf{E}_1} + \underbrace{\frac{1}{2} \left[ \frac{\partial \Delta \mathbf{r}^T}{\partial \mathbf{r}_0} \cdot \frac{\partial \mathbf{r}_1}{\partial \mathbf{r}_0} + \frac{\partial \mathbf{r}_1^T}{\partial \mathbf{r}_0} \cdot \frac{\partial \Delta \mathbf{r}}{\partial \mathbf{r}_0} + \frac{\partial \Delta \mathbf{r}^T}{\partial \mathbf{r}_0} \cdot \frac{\partial \Delta \mathbf{r}}{\partial \mathbf{r}_0} \right]}_{ = \Delta \mathbf{E} } \ ,
-\end{aligned}\end{split}\]</div>
-<p>with the perturbation of the GL strain tensor containing both linear and quadratic terms in <span class="math notranslate nohighlight">\(\Delta \mathbf{r}\)</span>.</p>
-</div>
-<div class="section" id="perturbed-weak-form">
-<h3><span class="section-number">2.7.3.2. </span>Perturbed Weak Form<a class="headerlink" href="#perturbed-weak-form" title="Permalink to this heading">#</a></h3>
-<p>Substituting the stress decomposition into the weak form:</p>
-<div class="math notranslate nohighlight">
-\[
+\end{aligned}$$
+
+with the perturbation of the GL strain tensor containing both linear and quadratic terms in $\Delta \mathbf{r}$.
+
+### Perturbed Weak Form
+
+Substituting the stress decomposition into the weak form:
+
+$$
 \underbrace{-\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \mathbf{r}_1 \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \tilde{\boldsymbol{\Sigma}}_R \, dV_1 - \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \mathbf{g}_1 \, dV_1 + \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \mathbf{t}_1 \, dS_1}_{= 0 \text{ (dynamical equil. in config. 1)}}
-\]</div>
-<div class="math notranslate nohighlight">
-\[
+$$
+
+$$
 -\int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 D_{tt} \Delta \mathbf{r} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : \Delta \tilde{\boldsymbol{\Sigma}} \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : (\tilde{\boldsymbol{\Sigma}}_R \cdot \nabla_1 \Delta \mathbf{r}) \, dV_1 + \int_{\mathbf{r}_1 \in \Omega_1} \nabla_1 \mathbf{w} : (\Delta \tilde{\boldsymbol{\Sigma}} \cdot \nabla_1 \Delta \mathbf{r}) \, dV_1
-\]</div>
-<div class="math notranslate nohighlight">
-\[
+$$
+
+$$
 - \int_{\mathbf{r}_1 \in \Omega_1} \mathbf{w} \cdot \rho_1 \Delta \mathbf{g} \, dV_1 - \oint_{\mathbf{r}_1 \in \partial \Omega_1} \mathbf{w} \cdot \Delta \mathbf{t}_1 \, dS_1 = 0
-\]</div>
+$$
+</pre></div>
+</div>
+</div>
 </div>
 </div>
 <div class="section" id="constitutive-equation-in-updated-lagrangian-method">
@@ -691,7 +747,7 @@ $$
 <p>the relation between the two tensors immediately follows (recalling <span class="math notranslate nohighlight">\(\mathbf{F} = \mathbf{F}_1 \cdot \tilde{\mathbf{F}}\)</span>)</p>
 <div class="math notranslate nohighlight">
 \[
-\tilde{\boldsymbol{\Sigma}} = \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \boldsymbol{\Sigma}(\mathbf{E}) \cdot \mathbf{F}_1^{-1}
+\widetilde{\boldsymbol{\Sigma}} = \frac{1}{J_1} \mathbf{F}_1^{-T} \cdot \boldsymbol{\Sigma}(\mathbf{E}) \cdot \mathbf{F}_1^{-1}
 \]</div>
 <p>Note that this is <strong>in general a non-linear relation in <span class="math notranslate nohighlight">\(\mathbf{r}(\mathbf{r}_1, t)\)</span>, even if <span class="math notranslate nohighlight">\(\boldsymbol{\Sigma}(\mathbf{E})\)</span> is linear</strong>, because GL strain tensor conatins quadratic terms <span class="math notranslate nohighlight">\(\frac{\partial \mathbf{r}}{\partial \mathbf{r}_1} \left(\frac{\partial \mathbf{r}}{\partial \mathbf{r}_1}\right)^T\)</span>. Indeed, expanding the Green-Lagrange strain <span class="math notranslate nohighlight">\(\mathbf{E}\)</span> in index notation:</p>
 <div class="math notranslate nohighlight">
@@ -874,8 +930,11 @@ $<span class="math notranslate nohighlight">\(
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#new-configurations-starting-from-the-updated-reference-configuration-1">2.7.3. New configurations starting from the updated reference configuration (1)</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-law-and-strain-expansion">2.7.3.1. Constitutive Law and Strain Expansion</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#perturbed-weak-form">2.7.3.2. Perturbed Weak Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-of-the-problem">2.7.3.1. Linearization of the problem</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linearization-of-the-internal-stress">2.7.3.1.1. Linearization of the internal stress</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#linearized-problem">2.7.3.1.2. Linearized problem</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constitutive-equation-in-updated-lagrangian-method">2.7.4. Constitutive Equation in Updated Lagrangian Method</a><ul class="nav section-nav flex-column">
